@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моделирование надежности АС (ISO)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg: #f3f6f9;
+            --card-bg: #ffffff;
+            --border: #d1d5db;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --accent-primary: #1d4ed8; /* Синий */
+            --accent-danger: #dc2626; /* Красный */
+            --accent-success: #059669; /* Зеленый */
+        }
+        
+        * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { margin: 0; background-color: var(--bg); color: var(--text-main); min-height: 100vh; line-height: 1.5; }
+        
+        /* Header & Tabs */
+        .header { background: var(--card-bg); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 18px; font-weight: 600; color: var(--text-main); }
+        
+        .tabs { display: flex; background: var(--card-bg); padding: 0 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .tab-btn { padding: 12px 20px; border: none; background: transparent; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
+        .tab-btn:hover { color: var(--text-main); }
+        .tab-btn.active { color: var(--accent-primary); border-bottom: 2px solid var(--accent-primary); font-weight: 600; }
+        
+        .container { padding: 20px 24px; max-width: 1600px; margin: 0 auto; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
+        
+        /* Cards */
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .card-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-main); }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #f9fafb; font-weight: 600; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+        tr:hover { background: #f9fafb; }
+        
+        /* Inputs & Buttons */
+        input[type="number"] { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }
+        input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.1); }
+        
+        .btn { padding: 6px 12px; border-radius: 4px; border: 1px solid var(--border); background: #fff; color: var(--text-main); cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+        .btn:hover { background: #f3f4f6; }
+        .btn-primary { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+        .btn-primary:hover { background: #1e40af; }
+        
+        /* Charts */
+        .chart-container { position: relative; height: 450px; width: 100%; }
+        .radar-container { position: relative; height: 320px; width: 100%; }
+        
+        /* Custom Checkbox List */
+        .checkbox-list { max-height: 450px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; padding: 10px; background: #fff; }
+        .checkbox-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px; border-bottom: 1px solid #f3f4f6; font-size: 13px; cursor: pointer; }
+        .checkbox-item:hover { background: #f9fafb; }
+        .checkbox-item input { margin-top: 3px; accent-color: var(--accent-primary); }
+        .checkbox-item span { flex: 1; }
+        
+        /* Formula blocks */
+        .formula-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 4px; padding: 10px; margin-bottom: 10px; font-family: monospace; font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
+        .formula-box span { color: var(--accent-primary); font-weight: 600; }
+
+        /* Radars Grid */
+        .radar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        @media (max-width: 1200px) { .radar-grid { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        
+        /* Легенда для лепестковых диаграмм */
+        .radar-legend { display: flex; gap: 24px; margin-bottom: 20px; padding: 12px; background: #f9fafb; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; align-items: center; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+        .legend-color-box { width: 14px; height: 14px; border-radius: 3px; }
+        .legend-dashed-box { width: 14px; height: 14px; border: 2px dashed #ef4444; border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Моделирование надежности АС: Динамика характеристик ПО</h1>
+    <button class="btn btn-primary" onclick="runSimulation()">Пересчитать</button>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">1. Параметры и начальные условия</button>
+    <button class="tab-btn" onclick="switchTab(1)">2. График возмущений (f₁...f₆)</button>
+    <button class="tab-btn" onclick="switchTab(2)">3. Динамика характеристик системы</button>
+    <button class="tab-btn" onclick="switchTab(3)">4. Лепестковая диаграмма</button>
+    <button class="tab-btn" onclick="switchTab(4)">5. Таблица соответствия</button>
+</div>
+
+<div class="container">
+    <!-- TAB 1: Параметры -->
+    <div class="tab-content active" id="tab-0">
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Начальные условия u(0) и пределы допуска u_lim</h2>
+                    <div>
+                        <button class="btn" onclick="randomizeU()">Случайные u(0)</button>
+                        <button class="btn" onclick="resetU()">Сброс u(0)</button>
+                    </div>
+                </div>
+                <div style="max-height: 500px; overflow-y: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Индекс</th>
+                                <th>Характеристика качества</th>
+                                <th>Требование (норма u_lim)</th>
+                                <th>Нач. значение u(0)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="uTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Функции внешних возмущений f₁(t)...f₅(t)</h2>
+                    <button class="btn" onclick="randomizeFak()">Случайные коэф.</button>
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">Настройте амплитуду и частоту гармонических колебаний. Это влияет на изгиб графиков.</p>
+                <div id="fakList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: График возмущений -->
+    <div class="tab-content" id="tab-1">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">График изменения функций внешних возмущений</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="fakChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: Динамика -->
+    <div class="tab-content" id="tab-2">
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Динамика характеристик системы качества ПО</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="dynamicsChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Выбор показателей</h2>
+                </div>
+                <div style="margin-bottom: 10px; display: flex; gap: 10px;">
+                    <button class="btn" style="flex:1" onclick="toggleAll(true)">Все</button>
+                    <button class="btn" style="flex:1" onclick="toggleAll(false)">Снять все</button>
+                </div>
+                <div class="checkbox-list" id="chartCheckboxes"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: Лепестковые диаграммы -->
+    <div class="tab-content" id="tab-3">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Лепестковые диаграммы: Срезы во времени</h2>
+            </div>
+            
+            <!-- Легенда к графикам -->
+            <div class="radar-legend">
+                <div class="legend-item">
+                    <span class="legend-color-box" style="background: rgba(29, 78, 216, 0.2); border: 2px solid #1d4ed8;"></span>
+                    Результат расчета (фактическое u)
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dashed-box"></span>
+                    Предел (Нормативный допуск u_lim)
+                </div>
+                <div style="color: #6b7280; font-style: italic; margin-left: auto;">
+                    * Если сплошная линия снаружи пунктирной — норма соблюдена.
+                </div>
+            </div>
+
+            <div class="radar-grid">
+                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.00 • Начало</div>
+                    <div class="radar-container"><canvas id="radar0"></canvas></div>
+                </div>
+                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.25 • 1-я четверть</div>
+                    <div class="radar-container"><canvas id="radar1"></canvas></div>
+                </div>
+                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.50 • Середина</div>
+                    <div class="radar-container"><canvas id="radar2"></canvas></div>
+                </div>
+                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.75 • 3-я четверть</div>
+                    <div class="radar-container"><canvas id="radar3"></canvas></div>
+                </div>
+                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--accent-danger);">t = 1.00 • Финал</div>
+                    <div class="radar-container"><canvas id="radar4"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 5: Таблица соответствия -->
+    <div class="tab-content" id="tab-4">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Контроль соответствия нормативам (на момент t=1.0)</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Индекс</th>
+                        <th>Показатель</th>
+                        <th>Фактическое значение</th>
+                        <th>Норматив (u_lim)</th>
+                        <th>Статус</th>
+                        <th>Отклонение</th>
+                    </tr>
+                </thead>
+                <tbody id="summaryTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Данные (взяты из ваших примеров)
+    const vars = [
+        { id: 'u5', name: 'Сопровождаемость', val: 0.65, limit: 0.75 },
+        { id: 'u24', name: 'Анализируемость', val: 0.70, limit: 0.70 },
+        { id: 'u25', name: 'Изменяемость', val: 0.60, limit: 0.65 },
+        { id: 'u26', name: 'Стабильность', val: 0.55, limit: 0.80 },
+        { id: 'u27', name: 'Тестируемость', val: 0.50, limit: 0.70 },
+        { id: 'u54', name: 'Соотв. документации', val: 0.45, limit: 0.75 },
+        { id: 'u109', name: 'Читабельность кода', val: 0.75, limit: 0.80 },
+        { id: 'u124', name: 'Соотв. исходным текстам', val: 0.80, limit: 0.85 }
+    ];
+
+    let charts = {};
+    let simulationData = {};
+    let activeDatasets = new Array(vars.length).fill(true);
+
+    // Инициализация интерфейса
+    function initUI() {
+        const tbody = document.getElementById('uTableBody');
+        tbody.innerHTML = '';
+        vars.forEach((v, i) => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><b>${v.id}</b></td>
+                    <td>${v.name}</td>
+                    <td><span style="color:var(--accent-primary); font-weight: 600;">≥ ${v.limit.toFixed(2)}</span></td>
+                    <td><input type="number" id="init_${v.id}" value="${v.val.toFixed(2)}" step="0.01" min="0" max="1" onchange="updateInitValue(${i}, this.value)"></td>
+                </tr>
+            `;
+        });
+
+        const fakContainer = document.getElementById('fakList');
+        fakContainer.innerHTML = '';
+        const fakNames = ['Опыт разработчиков', 'Опыт персонала', 'Трудоемкость', 'Курс валют', 'Репутация'];
+        for(let i=1; i<=5; i++) {
+            fakContainer.innerHTML += `
+                <div class="formula-box">
+                    <div>f<sub>${i}</sub>(t) = 0.5 + <input type="number" id="fak${i}_amp" value="${0.1*i}" step="0.05" style="width:60px; display:inline-block;"> &middot; sin(<input type="number" id="fak${i}_freq" value="${1.5*i}" step="0.1" style="width:50px; display:inline-block;">t)</div>
+                    <span>${fakNames[i-1]}</span>
+                </div>
+            `;
+        }
+
+        const cbContainer = document.getElementById('chartCheckboxes');
+        cbContainer.innerHTML = '';
+        vars.forEach((v, i) => {
+            cbContainer.innerHTML += `
+                <label class="checkbox-item">
+                    <input type="checkbox" id="cb_${i}" checked onchange="toggleDataset(${i}, this.checked)">
+                    <span>${v.id} (${v.name})</span>
+                </label>
+            `;
+        });
+    }
+
+    // Математическая модель
+    function f(x, a, b, c, d) {
+        return a * Math.pow(x, 3) + b * Math.pow(x, 2) + c * x + d;
+    }
+
+    function getFak(t, id) {
+        const amp = parseFloat(document.getElementById(`fak${id}_amp`).value) || 0;
+        const freq = parseFloat(document.getElementById(`fak${id}_freq`).value) || 0;
+        return 0.5 + amp * Math.sin(freq * t);
+    }
+
+    function getDerivatives(t, u) {
+        const u5 = u[0], u24 = u[1], u25 = u[2], u26 = u[3];
+        const u27 = u[4], u54 = u[5], u109 = u[6], u124 = u[7];
+
+        const Fak1 = getFak(t, 1), Fak2 = getFak(t, 2), Fak3 = getFak(t, 3), Fak5 = getFak(t, 5);
+
+        let d_u5 = ( f(u26, 0.1, 0.2, 0.5, 0.1)*(Fak1+Fak2) - f(u54, 0.05, 0.1, 0.2, 0.1)*f(u109, 0.1, 0.1, 0.1, 0.1)*f(u124, 0.1, 0.1, 0.1, 0.1) );
+        let d_u24 = ( (Fak1+Fak5) - f(u54, 0.2, 0.1, 0.1, 0)*f(u109, 0.1, 0.1, 0.1, 0.1)*f(u124, 0.1, 0.1, 0.1, 0.1) );
+        let d_u25 = ( f(u5, 0.1, 0.1, 0.1, 0.1)*f(u27, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak5) - f(u26, 0.2, 0.2, 0.2, 0.1)*f(u54, 0.1, 0.1, 0.1, 0.1) );
+        let d_u26 = ( f(u27, 0.1, 0.1, 0.1, 0.1)*f(u25, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2+Fak5) - f(u124, 0.1, 0.1, 0.1, 0.1) );
+        let d_u27 = ( (Fak1+Fak5) - f(u54, 0.1, 0.1, 0.1, 0.1)*f(u109, 0.1, 0.1, 0.1, 0.1)*Fak3 );
+        let d_u54 = ( f(u25, 0.1, 0.1, 0.1, 0.1)*f(u124, 0.1, 0.1, 0.1, 0.1) - f(u5, 0.1, 0.1, 0.1, 0.1)*f(u24, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2) );
+        let d_u109 = ( f(u24, 0.1, 0.1, 0.1, 0.1)*f(u54, 0.1, 0.1, 0.1, 0.1)*Fak3 - f(u5, 0.1, 0.1, 0.1, 0.1)*Fak1 );
+        let d_u124 = ( f(u5, 0.1, 0.1, 0.1, 0.1)*f(u109, 0.1, 0.1, 0.1, 0.1)*Fak2 - f(u24, 0.1, 0.1, 0.1, 0.1)*Fak3 );
+
+        return [d_u5, d_u24, d_u25, d_u26, d_u27, d_u54, d_u109, d_u124];
+    }
+
+    function runRK4(t0, tEnd, dt, initialState) {
+        let t = t0, u = [...initialState];
+        let history = { t: [], states: Array.from({length: u.length}, () => []) };
+        history.t.push(t);
+        for(let i=0; i<u.length; i++) history.states[i].push(u[i]);
+
+        while (t < tEnd) {
+            let k1 = getDerivatives(t, u);
+            let u2 = u.map((val, i) => val + 0.5 * dt * k1[i]);
+            let k2 = getDerivatives(t + 0.5 * dt, u2);
+            let u3 = u.map((val, i) => val + 0.5 * dt * k2[i]);
+            let k3 = getDerivatives(t + 0.5 * dt, u3);
+            let u4 = u.map((val, i) => val + dt * k3[i]);
+            let k4 = getDerivatives(t + dt, u4);
+
+            u = u.map((val, i) => val + (dt / 6) * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]));
+            t += dt;
+            u = u.map(val => Math.max(0, Math.min(val, 2.0)));
+            history.t.push(t);
+            for(let i=0; i<u.length; i++) history.states[i].push(u[i]);
+        }
+        return history;
+    }
+
+    // Инициализация графиков
+    function initCharts() {
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#6b7280';
+
+        charts.fak = new Chart(document.getElementById('fakChart'), {
+            type: 'line',
+            data: { labels: [], datasets: [] },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    x: { title: { display: true, text: 'Время t' }, grid: { color: '#f3f4f6' } },
+                    y: { title: { display: true, text: 'Уровень возмущения' }, grid: { color: '#f3f4f6' } }
+                }
+            }
+        });
+
+        charts.dynamics = new Chart(document.getElementById('dynamicsChart'), {
+            type: 'line',
+            data: { labels: [], datasets: [] },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { title: { display: true, text: 'Время t' }, grid: { color: '#f3f4f6' } },
+                    y: { title: { display: true, text: 'Значение характеристики u(t)' }, grid: { color: '#f3f4f6' }, min: 0 }
+                }
+            }
+        });
+
+        const radarLabels = vars.map(v => v.id);
+        
+        for(let i=0; i<5; i++) {
+            // Настройка цвета для разных временных отрезков
+            let mainColor = i === 4 ? '#dc2626' : (i === 3 ? '#d97706' : (i === 2 ? '#059669' : '#1d4ed8'));
+            let bgColor = i === 4 ? 'rgba(220, 38, 38, 0.2)' : (i === 3 ? 'rgba(217, 119, 6, 0.2)' : (i === 2 ? 'rgba(5, 150, 105, 0.2)' : 'rgba(29, 78, 216, 0.2)'));
+
+            charts[`radar${i}`] = new Chart(document.getElementById(`radar${i}`), {
+                type: 'radar',
+                data: {
+                    labels: radarLabels,
+                    datasets: [
+                        {
+                            label: 'Фактическое значение (Расчет)',
+                            data: Array(8).fill(0),
+                            backgroundColor: bgColor,
+                            borderColor: mainColor,
+                            pointBackgroundColor: mainColor,
+                            pointRadius: 4,
+                            borderWidth: 2,
+                            fill: true
+                        },
+                        {
+                            label: 'Предел (Норматив)',
+                            data: vars.map(v => v.limit),
+                            backgroundColor: 'transparent',
+                            borderColor: '#ef4444', // Красный пунктир
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            pointBackgroundColor: '#ef4444',
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    let val = context.raw.toFixed(3);
+                                    return `${label}: ${val}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            min: 0, 
+                            max: 1.1, // Запас, чтобы пределы (до 0.85) были видны
+                            ticks: { stepSize: 0.25, backdropColor: 'transparent', font: {size: 9} },
+                            pointLabels: { font: {size: 10, weight: 'bold'}, color: '#374151' },
+                            grid: { color: '#e5e7eb', circular: true },
+                            angleLines: { color: '#e5e7eb' }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    function runSimulation() {
+        let initialState = vars.map(v => parseFloat(document.getElementById(`init_${v.id}`).value) || 0.5);
+        simulationData = runRK4(0, 1.0, 0.01, initialState);
+        updateCharts();
+        updateSummaryTable();
+    }
+
+    function updateCharts() {
+        if(!simulationData.t) return;
+
+        const labels = simulationData.t.map(t => t.toFixed(2));
+        
+        let fakData = [[], [], [], [], []];
+        simulationData.t.forEach(t => {
+            for(let i=1; i<=5; i++) fakData[i-1].push(getFak(t, i));
+        });
+        
+        const fakColors = ['#1d4ed8', '#059669', '#d97706', '#7e22ce', '#dc2626'];
+        charts.fak.data.labels = labels;
+        charts.fak.data.datasets = fakData.map((data, i) => ({
+            label: `f${i+1}(t)`, data: data, borderColor: fakColors[i], borderWidth: 2, pointRadius: 0, tension: 0.1
+        }));
+        charts.fak.update();
+
+        charts.dynamics.data.labels = labels;
+        charts.dynamics.data.datasets = vars.map((v, i) => ({
+            label: `${v.id} (${v.name})`,
+            data: simulationData.states[i],
+            borderColor: fakColors[i % fakColors.length],
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.1,
+            hidden: !activeDatasets[i]
+        }));
+        charts.dynamics.update();
+
+        // Обновление лепестковых диаграмм (теперь они содержат 2 кольца)
+        const timeStamps = [0, 0.25, 0.50, 0.75, 1.00];
+        timeStamps.forEach((tVal, index) => {
+            const idx = simulationData.t.findIndex(t => t >= tVal);
+            if (idx !== -1) {
+                const stateSlice = simulationData.states.map(arr => Math.max(0, Math.min(arr[idx], 1.5)));
+                // Обновляем только первый dataset (фактические значения). Второй dataset (предел) неизменен.
+                charts[`radar${index}`].data.datasets[0].data = stateSlice;
+                charts[`radar${index}`].update();
+            }
+        });
+    }
+
+    function updateSummaryTable() {
+        const tbody = document.getElementById('summaryTableBody');
+        tbody.innerHTML = '';
+        
+        const finalIdx = simulationData.t.length - 1;
+        
+        vars.forEach((v, i) => {
+            const finalVal = simulationData.states[i][finalIdx];
+            const isPassed = finalVal >= v.limit;
+            const delta = finalVal - v.limit;
+            
+            tbody.innerHTML += `
+                <tr>
+                    <td><b>${v.id}</b></td>
+                    <td>${v.name}</td>
+                    <td style="font-family: monospace; font-weight: bold;">${finalVal.toFixed(3)}</td>
+                    <td style="color: var(--accent-primary); font-weight: 600;">≥ ${v.limit.toFixed(2)}</td>
+                    <td style="color: ${isPassed ? 'var(--accent-success)' : 'var(--accent-danger)'}; font-weight: bold;">
+                        ${isPassed ? 'Норма' : 'Отклонение'}
+                    </td>
+                    <td style="color: ${isPassed ? 'var(--accent-success)' : 'var(--accent-danger)'}; font-family: monospace;">
+                        ${delta > 0 ? '+' : ''}${delta.toFixed(3)}
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function switchTab(index) {
+        document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+        document.querySelectorAll('.tab-content').forEach((content, i) => content.classList.toggle('active', i === index));
+        setTimeout(() => { Object.values(charts).forEach(chart => chart.resize()); }, 50);
+    }
+
+    function toggleDataset(index, isChecked) {
+        activeDatasets[index] = isChecked;
+        charts.dynamics.setDatasetVisibility(index, isChecked);
+        charts.dynamics.update();
+    }
+
+    function toggleAll(isChecked) {
+        vars.forEach((v, i) => {
+            activeDatasets[i] = isChecked;
+            document.getElementById(`cb_${i}`).checked = isChecked;
+            charts.dynamics.setDatasetVisibility(i, isChecked);
+        });
+        charts.dynamics.update();
+    }
+
+    function updateInitValue(index, val) {
+        vars[index].val = parseFloat(val);
+    }
+
+    function randomizeU() {
+        vars.forEach(v => {
+            v.val = Math.random() * 0.5 + 0.3;
+            document.getElementById(`init_${v.id}`).value = v.val.toFixed(2);
+        });
+        runSimulation();
+    }
+
+    function resetU() {
+        const defaults = [0.65, 0.70, 0.60, 0.55, 0.50, 0.45, 0.75, 0.80];
+        vars.forEach((v, i) => {
+            v.val = defaults[i];
+            document.getElementById(`init_${v.id}`).value = v.val.toFixed(2);
+        });
+        runSimulation();
+    }
+
+    function randomizeFak() {
+        for(let i=1; i<=5; i++) {
+            document.getElementById(`fak${i}_amp`).value = (Math.random() * 0.3 + 0.1).toFixed(2);
+            document.getElementById(`fak${i}_freq`).value = (Math.random() * 4 + 1).toFixed(2);
+        }
+        runSimulation();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        initUI();
+        initCharts();
+        runSimulation();
+    });
+</script>
+
+</body>
+</html>
