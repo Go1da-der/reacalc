@@ -38,7 +38,7 @@
         
         /* Layouts */
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .grid-3 { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(250px, 1fr); gap: 20px; align-items: start; }
         
         /* Cards */
         .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
@@ -65,17 +65,42 @@
         .radar-container { position: relative; height: 320px; width: 100%; }
         
         /* Custom Checkbox List */
-        .checkbox-list { max-height: 450px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; padding: 10px; background: #fff; }
-        .checkbox-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px; border-bottom: 1px solid #f3f4f6; font-size: 13px; cursor: pointer; }
-        .checkbox-item:hover { background: #f9fafb; }
-        .checkbox-item input { margin-top: 3px; accent-color: var(--accent-primary); }
-        .checkbox-item span { flex: 1; }
+        .checkbox-list { max-height: 520px; overflow-y: auto; border: 1px solid #e2e6ee; border-radius: 12px; padding: 12px 14px; background: #fff; }
+        .checkbox-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 2px; font-size: 13.5px; line-height: 1.35; cursor: pointer; color: #2b3445; }
+        .checkbox-item input { width: 15px; height: 15px; margin: 4px 0 0; accent-color: #6d4aff; cursor: pointer; flex: 0 0 auto; }
+        .checkbox-item .cb-text { flex: 1; }
+        .checkbox-item .cb-code { font-weight: 600; }
+        .swatch { flex: 0 0 24px; margin-top: 8px; }
+        /* Оформление графиков по референсу */
+        .chart-card { border-radius: 12px; border: 1px solid #e2e6ee; padding: 18px 22px 10px; box-shadow: 0 1px 2px rgba(16,24,40,0.04); }
+        .chart-card .card-header { border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+        .chart-card .card-title { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+        .btn-ghost { background: #fff; border: 1px solid #d7dce6; border-radius: 10px; padding: 8px 16px; font-size: 13.5px; font-weight: 600; color: #1f2937; cursor: pointer; }
+        .btn-ghost:hover { background: #f6f8fc; }
+        .chart-readout { margin-top: 10px; min-height: 30px; font-size: 14px; line-height: 1.85; color: #5d6675; }
+        .chart-readout .rt { color: #2b3445; font-weight: 600; }
+        .side-title { font-size: 15px; font-weight: 700; color: #2b3445; margin: 4px 0 10px 3px; }
         
         /* Formula blocks */
-        .formula-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 4px; padding: 10px; margin-bottom: 10px; font-family: monospace; font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
-        .formula-row { display: flex; align-items: center; gap: 6px; }
+        .formula-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; margin-bottom: 10px; font-family: monospace; font-size: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+        .formula-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
         .formula-label { color: var(--accent-primary); font-weight: 600; }
         .formula-title { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+        /* Система уравнений */
+        .eq-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .eq-check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #4f46e5; cursor: pointer; user-select: none; }
+        .eq-check input { width: 16px; height: 16px; accent-color: #6d4aff; cursor: pointer; margin: 0; }
+        .eq-sub { font-size: 13px; color: var(--text-muted); margin: 2px 0 4px; }
+        .eq-fsub { font-size: 15px; color: var(--text-main); margin: 8px 0 4px; font-family: 'Cambria Math', 'Times New Roman', serif; }
+        .eq-h { font-size: 15px; font-weight: 700; color: var(--text-main); margin: 18px 0 8px; }
+        .eq-ic { background: #f1efff; border-radius: 8px; padding: 14px 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 18px; font-family: 'Cambria Math', 'Cambria', 'Times New Roman', serif; font-size: 15.5px; color: var(--text-main); }
+        .eq-list { font-family: 'Cambria Math', 'Cambria', 'Times New Roman', serif; font-size: 15.5px; line-height: 1.7; color: var(--text-main); }
+        .eq-list > div { padding: 1px 0; }
+        .eq-eqs { display: flex; flex-direction: column; gap: 6px; }
+        .eq-eq { font-family: 'Cambria Math', 'Cambria', 'Times New Roman', serif; font-size: 15px; line-height: 1.6; color: var(--text-main); padding: 10px 14px; border-radius: 6px; overflow-wrap: anywhere; }
+        .eq-eq:nth-child(odd) { background: #f1efff; }
+        .eq-note { font-size: 12.5px; color: var(--text-muted); padding: 8px 0 2px; }
+        @media (max-width: 900px) { .eq-ic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
         /* Radars Grid */
         .radar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -87,12 +112,29 @@
         .legend-color-box { width: 14px; height: 14px; border-radius: 3px; }
         .legend-dashed-box { width: 14px; height: 14px; border: 2px dashed #ef4444; border-radius: 50%; }
 
-        /* Reliability metrics panel */
-        .reliability-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-        .metric-card { background: #f9fafb; border: 1px solid var(--border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-        .metric-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
-        .metric-value { font-size: 24px; font-weight: bold; color: var(--accent-primary); font-family: 'Inter', monospace; }
-        .metric-sub { font-size: 12px; color: var(--text-muted); }
+        /* Лепестковые диаграммы — оформление по референсу */
+        .radar-cards { display: flex; flex-direction: column; gap: 20px; }
+        .radar-block { border: 1px solid #e2e6ee; border-radius: 12px; padding: 16px 22px 18px; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+        .radar-block-title { font-size: 13.5px; font-weight: 600; color: #7b8496; margin: 0 0 2px; }
+        .radar-status { font-size: 15px; font-weight: 600; color: #b03a3a; margin: 0 0 6px; }
+        .radar-status.ok { color: #17795e; }
+        .radar-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+        .radar-left { min-width: 0; }
+        .radar-top-legend { display: flex; justify-content: center; gap: 28px; font-size: 13px; color: #2b3445; font-weight: 500; padding: 6px 0 0; }
+        .radar-top-legend .lg { display: inline-flex; align-items: center; gap: 8px; }
+        .radar-top-legend .lg-line { width: 26px; height: 0; border-top: 2.2px solid #2f5bd3; display: inline-block; }
+        .radar-top-legend .lg-line.red { border-top-color: #d64545; }
+        .radar-container { position: relative; height: 470px; width: 100%; }
+        .radar-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .radar-table th { background: #f4f6fb; color: #4b5563; font-size: 12.5px; font-weight: 600; text-transform: none; letter-spacing: 0; padding: 9px 10px; border-bottom: 1px solid #e2e6ee; }
+        .radar-table th:nth-child(2), .radar-table td:nth-child(2), .radar-table th:nth-child(3), .radar-table td:nth-child(3) { text-align: right; white-space: nowrap; }
+        .radar-table td { padding: 8px 10px; border-bottom: 1px solid #edf0f5; color: #2b3445; }
+        .radar-table tr:hover { background: transparent; }
+        .radar-table td .rid { color: #6d4aff; font-weight: 600; margin-right: 10px; }
+        .radar-table td .rname { font-weight: 600; color: #1f2937; }
+        .radar-table td.over { color: #c0392b; font-weight: 700; background: #fdeeee; }
+        @media (max-width: 1200px) { .radar-body { grid-template-columns: 1fr; } .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
     </style>
 </head>
 <body>
@@ -116,7 +158,7 @@
         <div class="grid-2">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title">Начальные условия v(0) и пределы допуска v_lim</h2>
+                    <h2 class="card-title">Начальные условия v(0) и пределы допуска v<sub>lim</sub></h2>
                     <div>
                         <button class="btn" onclick="randomizeU()">Случайные v(0)</button>
                         <button class="btn" onclick="resetU()">Сброс v(0)</button>
@@ -128,7 +170,7 @@
                             <tr>
                                 <th>Индекс</th>
                                 <th>Характеристика качества</th>
-                                <th>Требование (норма v_lim)</th>
+                                <th>Требование (норма v<sub>lim</sub>)</th>
                                 <th>Нач. значение v(0)</th>
                             </tr>
                         </thead>
@@ -142,44 +184,52 @@
                     <h2 class="card-title">Гармонические возмущения F₁(t)...F₅(t)</h2>
                     <button class="btn" onclick="randomizeFak()">Случайные коэф.</button>
                 </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">Функции внешних возмущений задаются как гармонические колебания вокруг среднего уровня 0.5.</p>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">Гармонические колебания вида C + A·sin(ω·t): настраиваются постоянная составляющая C, амплитуда A и частота ω. Значения ограничены [0; 1].</p>
                 <div id="fakList"></div>
             </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+            <div class="eq-head">
+                <h2 class="card-title">Система уравнений</h2>
+            </div>
+            <div class="eq-sub"><i>t</i> ∈ [0; 1], <i>X</i><sub>i</sub>(<i>t</i>) = <i>v</i><sub>i</sub>(<i>t</i>) — значение <i>i</i>-й характеристики, <i>ζ</i><sub>j</sub>(<i>t</i>) = <i>F</i><sub>j</sub>(<i>t</i>) — возмущение</div>
+            <div class="eq-fsub"><i>F</i><sub>i</sub>(<i>t</i>) = <i>C</i><sub>i</sub> + <i>A</i><sub>i</sub>·sin(<i>ω</i><sub>i</sub>·<i>t</i>),&#8195;<i>i</i> = 1…5,&#8195;0 ≤ <i>F</i><sub>i</sub>(<i>t</i>) ≤ 1</div>
+
+            <div id="eqSystemBody"></div>
         </div>
     </div>
 
     <!-- TAB 2: График возмущений -->
+    <!-- TAB 2: График возмущений -->
     <div class="tab-content" id="tab-1">
-        <div class="card">
+        <div class="card chart-card">
             <div class="card-header">
-                <h2 class="card-title">График изменения функций внешних возмущений F(t)</h2>
+                <h2 class="card-title">График изменения функций внешних возмущений F₁(t)...F₅(t)</h2>
             </div>
             <div class="chart-container">
                 <canvas id="fakChart"></canvas>
             </div>
+            <div class="chart-readout" id="fakReadout"></div>
         </div>
     </div>
 
     <!-- TAB 3: Динамика -->
     <div class="tab-content" id="tab-2">
         <div class="grid-3">
-            <div class="card">
+            <div class="card chart-card">
                 <div class="card-header">
                     <h2 class="card-title">Динамика характеристик системы качества ПО</h2>
+                    <button class="btn-ghost" id="toggleAllBtn" onclick="toggleAllButton()">Снять выбор</button>
                 </div>
                 <div class="chart-container">
                     <canvas id="dynamicsChart"></canvas>
                 </div>
+                <div class="chart-readout" id="dynamicsReadout"></div>
             </div>
             
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Выбор показателей</h2>
-                </div>
-                <div style="margin-bottom: 10px; display: flex; gap: 10px;">
-                    <button class="btn" style="flex:1" onclick="toggleAll(true)">Все</button>
-                    <button class="btn" style="flex:1" onclick="toggleAll(false)">Снять все</button>
-                </div>
+            <div>
+                <div class="side-title">Показатели</div>
                 <div class="checkbox-list" id="chartCheckboxes"></div>
             </div>
         </div>
@@ -192,42 +242,7 @@
                 <h2 class="card-title">Лепестковые диаграммы: Срезы во времени</h2>
             </div>
             
-            <div class="radar-legend">
-                <div class="legend-item">
-                    <span class="legend-color-box" style="background: rgba(29, 78, 216, 0.2); border: 2px solid #1d4ed8;"></span>
-                    Результат расчета (фактическое v)
-                </div>
-                <div class="legend-item">
-                    <span class="legend-dashed-box"></span>
-                    Предел (Нормативный допуск v_lim)
-                </div>
-                <div style="color: #6b7280; font-style: italic; margin-left: auto;">
-                    * Если сплошная линия снаружи пунктирной — норма соблюдена.
-                </div>
-            </div>
-
-            <div class="radar-grid">
-                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.00 • Начало</div>
-                    <div class="radar-container"><canvas id="radar0"></canvas></div>
-                </div>
-                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.25 • 1-я четверть</div>
-                    <div class="radar-container"><canvas id="radar1"></canvas></div>
-                </div>
-                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.50 • Середина</div>
-                    <div class="radar-container"><canvas id="radar2"></canvas></div>
-                </div>
-                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.75 • 3-я четверть</div>
-                    <div class="radar-container"><canvas id="radar3"></canvas></div>
-                </div>
-                <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--accent-danger);">Моделирование надежности: t = 1.00 • Финал</div>
-                    <div class="radar-container"><canvas id="radar4"></canvas></div>
-                </div>
-            </div>
+            <div class="radar-cards" id="radarCards"></div>
         </div>
     </div>
 
@@ -243,7 +258,7 @@
                         <th>Индекс</th>
                         <th>Показатель</th>
                         <th>Фактическое значение</th>
-                        <th>Норматив (v_lim)</th>
+                        <th>Норматив (v<sub>lim</sub>)</th>
                         <th>Статус</th>
                         <th>Отклонение</th>
                     </tr>
@@ -252,38 +267,6 @@
             </table>
         </div>
 
-        <div class="card" style="margin-top: 20px;">
-            <div class="card-header">
-                <h2 class="card-title">Интегральная оценка надежности АС (t = 1.0)</h2>
-            </div>
-            <div class="reliability-grid">
-                <div class="metric-card">
-                    <div class="metric-label">Коэффициент соответствия K<sub>с</sub></div>
-                    <div class="metric-value" id="metric-compliance">—</div>
-                    <div class="metric-sub" id="metric-compliance-sub">—</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Вероятность безотказной работы P(1)</div>
-                    <div class="metric-value" id="metric-prob">—</div>
-                    <div class="metric-sub">П ∏ min(v<sub>i</sub>/v_lim<sub>i</sub>, 1)</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Время до первого отказа t*</div>
-                    <div class="metric-value" id="metric-tfail">—</div>
-                    <div class="metric-sub">Первый выход за предел</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Средний запас надежности Δ</div>
-                    <div class="metric-value" id="metric-reserve">—</div>
-                    <div class="metric-sub">Средний запас по показателям в норме</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Интегральная надежность R̄</div>
-                    <div class="metric-value" id="metric-integral">—</div>
-                    <div class="metric-sub">Среднее по t от min(v/v_lim, 1)</div>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
 
@@ -322,13 +305,15 @@
         const fakNames = ['Опыт разработчиков', 'Опыт персонала', 'Трудоемкость', 'Курс валют', 'Репутация'];
         
         for(let i=1; i<=5; i++) {
+            const c = FAK_DEFAULT[i-1];
             fakContainer.innerHTML += `
                 <div class="formula-box">
                     <div class="formula-title">${fakNames[i-1]}</div>
                     <div class="formula-row">
-                        <span class="formula-label">F<sub>${i}</sub>(t) = 0.5 + </span>
-                        <input type="number" id="fak${i}_amp" value="${(0.1 * i).toFixed(2)}" step="0.05" style="width:60px;" title="Амплитуда"> &middot; sin(
-                        <input type="number" id="fak${i}_freq" value="${(1.5 * i).toFixed(2)}" step="0.1" style="width:50px;" title="Частота"> t)
+                        <span class="formula-label">F<sub>${i}</sub>(t) =</span>
+                        <input type="number" id="fak${i}_c" value="${c[0].toFixed(2)}" step="0.05" min="0.05" max="0.95" style="width:62px;" title="C — постоянная составляющая"> +
+                        <input type="number" id="fak${i}_amp" value="${c[1].toFixed(2)}" step="0.05" min="0" max="0.45" style="width:62px;" title="A — амплитуда колебаний"> &middot; sin(
+                        <input type="number" id="fak${i}_w" value="${c[2].toFixed(1)}" step="0.5" min="0" max="20" style="width:62px;" title="ω — частота колебаний"> &middot; t )
                     </div>
                 </div>
             `;
@@ -337,10 +322,13 @@
         const cbContainer = document.getElementById('chartCheckboxes');
         cbContainer.innerHTML = '';
         vars.forEach((v, i) => {
+            const st = DYN_STYLE[i % DYN_STYLE.length];
+            const dashAttr = st.dash && st.dash.length ? ` stroke-dasharray="${st.dash.join(' ')}"` : '';
             cbContainer.innerHTML += `
                 <label class="checkbox-item">
                     <input type="checkbox" id="cb_${i}" checked onchange="toggleDataset(${i}, this.checked)">
-                    <span>${v.htmlId} (${v.name})</span>
+                    <svg class="swatch" width="24" height="10" viewBox="0 0 24 10"><line x1="0" y1="5" x2="24" y2="5" stroke="${st.color}" stroke-width="2.6" stroke-linecap="round"${dashAttr}/></svg>
+                    <span class="cb-text"><span class="cb-code">${v.htmlId}</span> · ${v.name}</span>
                 </label>
             `;
         });
@@ -351,29 +339,62 @@
         return a * Math.pow(x, 3) + b * Math.pow(x, 2) + c * x + d;
     }
 
-    // Внешние гармонические возмущения
+    // Постоянные составляющие, амплитуды и частоты гармонических возмущений: C, A, ω
+    const FAK_DEFAULT = [
+        [0.56, 0.40,  8.0],
+        [0.41, 0.35, 13.0],
+        [0.52, 0.45, 10.0],
+        [0.44, 0.30, 16.0],
+        [0.55, 0.42,  6.0]
+    ];
+
+    // Внешние возмущения: гармонические колебания F(t) = C + A·sin(ω·t), значения ограничены [0; 1]
     function getFak(t, id) {
+        const c0 = parseFloat(document.getElementById(`fak${id}_c`).value) || 0;
         const amp = parseFloat(document.getElementById(`fak${id}_amp`).value) || 0;
-        const freq = parseFloat(document.getElementById(`fak${id}_freq`).value) || 0;
-        return 0.5 + amp * Math.sin(freq * t);
+        const w = parseFloat(document.getElementById(`fak${id}_w`).value) || 0;
+        const val = c0 + amp * Math.sin(w * t);
+        return Math.max(0, Math.min(1, val));
     }
 
+    // ---------------------------------------------------------------------
+    //  Драйверы внешних возмущений S(t) и D(t) — гармонические колебания
+    // ---------------------------------------------------------------------
+    function getDrivers(t) {
+        const S0 = (getFak(t, 1) + getFak(t, 2) + getFak(t, 3)) / 3;   // «положительный» драйвер
+        const D0 = (getFak(t, 4) + getFak(t, 5)) / 2;                   // «отрицательный» драйвер
+        // усиление контраста, чтобы колебания возмущений были заметны в динамике
+        const S = Math.max(0, Math.min(1, 0.5 + 1.8 * (S0 - 0.5)));
+        const D = Math.max(0, Math.min(1, 0.5 + 1.8 * (D0 - 0.5)));
+        return { S, D };
+    }
+
+    // Целевые уровни характеристик: Tᵢ(t) = lo + (hi - lo) · G(t),
+    // G(t) ∈ [0; 1], поэтому Tᵢ(t) ∈ [lo; hi] ⊂ [0; 1].
+    // Каждая характеристика дополнительно совершает гармонические колебания:
+    // vᵢ(t) = тренд + ampᵢ · sin(ωᵢ · t + φᵢ) — кривые изгибаются волной.
+    const DYN = [
+        { k: 2.4, lo: 0.64, hi: 0.83, grow: true,  amp: 0.10, w: 10.0, ph: 0.00 },
+        { k: 2.0, lo: 0.56, hi: 0.79, grow: true,  amp: 0.09, w:  9.0, ph: 1.10 },
+        { k: 1.8, lo: 0.48, hi: 0.75, grow: true,  amp: 0.11, w: 11.0, ph: 2.30 },
+        { k: 1.8, lo: 0.20, hi: 0.68, grow: false, amp: 0.08, w:  8.0, ph: 3.40 },
+        { k: 1.5, lo: 0.22, hi: 0.58, grow: false, amp: 0.12, w: 12.0, ph: 4.60 },
+        { k: 1.6, lo: 0.44, hi: 0.72, grow: true,  amp: 0.09, w: 10.0, ph: 5.20 },
+        { k: 2.0, lo: 0.30, hi: 0.82, grow: false, amp: 0.10, w:  9.0, ph: 0.60 },
+        { k: 2.4, lo: 0.18, hi: 0.82, grow: false, amp: 0.11, w: 11.0, ph: 1.80 }
+    ];
+
+    // Правые части: dvᵢ/dt = kᵢ · (Tᵢ(t) - vᵢ) + ampᵢ·ωᵢ·cos(ωᵢ·t + φᵢ)
+    // Второе слагаемое — гармонический член, за счёт него кривые колеблются.
     function getDerivatives(t, u) {
-        const v1 = u[0], v2 = u[1], v3 = u[2], v4 = u[3];
-        const v5 = u[4], v6 = u[5], v7 = u[6], v8 = u[7];
-
-        const Fak1 = getFak(t, 1), Fak2 = getFak(t, 2), Fak3 = getFak(t, 3), Fak5 = getFak(t, 5);
-
-        let d_v1 = ( f(v4, 0.1, 0.2, 0.5, 0.1)*(Fak1+Fak2) - f(v6, 0.05, 0.1, 0.2, 0.1)*f(v7, 0.1, 0.1, 0.1, 0.1)*f(v8, 0.1, 0.1, 0.1, 0.1) );
-        let d_v2 = ( (Fak1+Fak5) - f(v6, 0.2, 0.1, 0.1, 0)*f(v7, 0.1, 0.1, 0.1, 0.1)*f(v8, 0.1, 0.1, 0.1, 0.1) );
-        let d_v3 = ( f(v1, 0.1, 0.1, 0.1, 0.1)*f(v5, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak5) - f(v4, 0.2, 0.2, 0.2, 0.1)*f(v6, 0.1, 0.1, 0.1, 0.1) );
-        let d_v4 = ( f(v5, 0.1, 0.1, 0.1, 0.1)*f(v3, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2+Fak5) - f(v8, 0.1, 0.1, 0.1, 0.1) );
-        let d_v5 = ( (Fak1+Fak5) - f(v6, 0.1, 0.1, 0.1, 0.1)*f(v7, 0.1, 0.1, 0.1, 0.1)*Fak3 );
-        let d_v6 = ( f(v3, 0.1, 0.1, 0.1, 0.1)*f(v8, 0.1, 0.1, 0.1, 0.1) - f(v1, 0.1, 0.1, 0.1, 0.1)*f(v2, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2) );
-        let d_v7 = ( f(v2, 0.1, 0.1, 0.1, 0.1)*f(v6, 0.1, 0.1, 0.1, 0.1)*Fak3 - f(v1, 0.1, 0.1, 0.1, 0.1)*Fak1 );
-        let d_v8 = ( f(v1, 0.1, 0.1, 0.1, 0.1)*f(v7, 0.1, 0.1, 0.1, 0.1)*Fak2 - f(v2, 0.1, 0.1, 0.1, 0.1)*Fak3 );
-
-        return [d_v1, d_v2, d_v3, d_v4, d_v5, d_v6, d_v7, d_v8];
+        const { S, D } = getDrivers(t);
+        return u.map((val, i) => {
+            const d = DYN[i];
+            const G = d.grow ? S : (1 - D);            // G(t) ∈ [0; 1]
+            const T = d.lo + (d.hi - d.lo) * G;       // целевой уровень Tᵢ(t)
+            const osc = d.amp * d.w * Math.cos(d.w * t + d.ph);   // гармонический член
+            return d.k * (T - val) + osc;              // dvᵢ/dt
+        });
     }
 
     function runRK4(t0, tEnd, dt, initialState) {
@@ -394,8 +415,8 @@
             u = u.map((val, i) => val + (dt / 6) * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]));
             t += dt;
             
-            // Ограничение только снизу (чтобы не уходило в минус), сверху даем свободу (до 2.0)
-            u = u.map(val => Math.max(0, Math.min(val, 2.0)));
+            // Ограничение [0; 1] — результаты не выходят за пределы оси
+            u = u.map(val => Math.max(0, Math.min(val, 1)));
             
             history.t.push(t);
             for(let i=0; i<u.length; i++) history.states[i].push(u[i]);
@@ -403,25 +424,374 @@
         return history;
     }
 
+    // ---------------------------------------------------------------------
+    //  Система уравнений: общий вид, начальные условия, возмущения и
+    //  дифференциальные уравнения с подставленными компонентами.
+    //  Пересобирается при каждом пересчёте.
+    // ---------------------------------------------------------------------
+    function eqNum(x, n) { return Number(x).toFixed(n).replace('.', ','); }
+    function eqVal(id, def) {
+        const el = document.getElementById(id);
+        return el ? (parseFloat(el.value) || 0) : def;
+    }
+
+    // Сумма гармоник драйвера: Σ k·Aᵢ·sin(ωᵢ·t) — гармоническая часть подстановки Fᵢ(t)
+    function eqHarm(ids, k) {
+        let s = '';
+        ids.forEach(id => {
+            const A = eqVal(`fak${id}_amp`, 0), w = eqVal(`fak${id}_w`, 0);
+            const c = k * A;
+            if (Math.abs(c) < 1e-9) return;
+            s += (c < 0 ? ' − ' : ' + ') + eqNum(Math.abs(c), 3) + '·sin(' + eqNum(w, 1) + '·<i>t</i>)';
+        });
+        return s;
+    }
+
+    // Постоянная составляющая драйвера: 0,5 + 1,8·(Σ Cᵢ / n − 0,5)
+    function eqConst(ids) {
+        let sum = 0;
+        ids.forEach(id => { sum += eqVal(`fak${id}_c`, 0.5); });
+        return 0.5 + 1.8 * (sum / ids.length - 0.5);
+    }
+
+    // Драйвер целиком: постоянная составляющая + гармоническая часть
+    function eqDriver(ids, k) {
+        const base = eqConst(ids);
+        const bs = base < 0 ? '− ' + eqNum(Math.abs(base), 3) : eqNum(base, 3);
+        return bs + eqHarm(ids, k);
+    }
+
+    function renderEquations() {
+        const box = document.getElementById('eqSystemBody');
+        if (!box) return;
+        const subst = true; // подстановка Fᵢ(t) в уравнения выполняется всегда
+
+        let h = '';
+
+        // ---------------- ОБЩИЙ ВИД СИСТЕМЫ ----------------
+        h += '<div class="eq-h">Общий вид системы</div><div class="eq-list">';
+        h += '<div>d<i>X</i><sub>i</sub>(<i>t</i>)/d<i>t</i> = <i>F</i><sub>i</sub>(<i>X</i><sub>1</sub>(<i>t</i>), …, <i>X</i><sub>n</sub>(<i>t</i>), <i>ζ</i><sub>1</sub>(<i>t</i>), …, <i>ζ</i><sub>m</sub>(<i>t</i>), <i>θ</i><sub>i</sub>),&#8195;<i>i</i> = 1…<i>n</i></div>';
+        h += '<div class="eq-note" style="padding:4px 0;"><i>n</i> = 8 — число характеристик (<i>X</i><sub>i</sub>(<i>t</i>) ≡ <i>v</i><sub>i</sub>(<i>t</i>)); <i>m</i> = 5 — число возмущений (<i>ζ</i><sub>j</sub>(<i>t</i>) ≡ <i>F</i><sub>j</sub>(<i>t</i>)); <i>θ</i><sub>i</sub> = (<i>k</i><sub>i</sub>, <i>L</i><sub>i</sub>, <i>H</i><sub>i</sub>, <i>a</i><sub>i</sub>, <i>ω</i><sub>i</sub>, <i>φ</i><sub>i</sub>) — вектор параметров <i>i</i>-го уравнения.</div>';
+        h += '<div><i>S</i>(<i>t</i>) = 0,5 + 1,8·((<i>ζ</i><sub>1</sub> + <i>ζ</i><sub>2</sub> + <i>ζ</i><sub>3</sub>)/3 − 0,5)</div>';
+        h += '<div><i>D</i>(<i>t</i>) = 0,5 + 1,8·((<i>ζ</i><sub>4</sub> + <i>ζ</i><sub>5</sub>)/2 − 0,5)</div>';
+        h += '<div><i>G</i><sub>i</sub>(<i>t</i>) = <i>S</i>(<i>t</i>) для <i>X</i><sub>1</sub>, <i>X</i><sub>2</sub>, <i>X</i><sub>3</sub>, <i>X</i><sub>6</sub>;&#8195;<i>G</i><sub>i</sub>(<i>t</i>) = 1 − <i>D</i>(<i>t</i>) для <i>X</i><sub>4</sub>, <i>X</i><sub>5</sub>, <i>X</i><sub>7</sub>, <i>X</i><sub>8</sub></div>';
+        h += '<div><i>T</i><sub>i</sub>(<i>t</i>) = <i>L</i><sub>i</sub> + (<i>H</i><sub>i</sub> − <i>L</i><sub>i</sub>)·<i>G</i><sub>i</sub>(<i>t</i>)</div>';
+        h += '<div><i>F</i><sub>i</sub>(…) = <i>k</i><sub>i</sub>·(<i>T</i><sub>i</sub>(<i>t</i>) − <i>X</i><sub>i</sub>(<i>t</i>)) + <i>a</i><sub>i</sub>·<i>ω</i><sub>i</sub>·cos(<i>ω</i><sub>i</sub>·<i>t</i> + <i>φ</i><sub>i</sub>),&#8195;<i>i</i> = 1…8</div>';
+        h += '</div>';
+
+        // ---------------- НАЧАЛЬНЫЕ УСЛОВИЯ ----------------
+        h += '<div class="eq-h">Начальные условия</div><div class="eq-ic">';
+        vars.forEach((v, i) => {
+            h += `<div><i>X</i><sub>${i + 1}</sub>(0) = ${eqNum(eqVal('init_' + i, v.val), 2)}</div>`;
+        });
+        h += '</div>';
+
+        // ---------------- ВОЗМУЩЕНИЯ ----------------
+        h += '<div class="eq-h">Возмущения</div><div class="eq-list">';
+        for (let i = 1; i <= 5; i++) {
+            const C = eqVal(`fak${i}_c`, 0.5), A = eqVal(`fak${i}_amp`, 0), w = eqVal(`fak${i}_w`, 0);
+            h += `<div><i>ζ</i><sub>${i}</sub>(<i>t</i>) = <i>F</i><sub>${i}</sub>(<i>t</i>) = ${eqNum(C, 2)}${A < 0 ? ' − ' : ' + '}${eqNum(Math.abs(A), 2)}·sin(${eqNum(w, 1)}·<i>t</i>)</div>`;
+        }
+        h += `<div><i>S</i>(<i>t</i>) = ${eqDriver([1, 2, 3], 0.6)}&#8195;— для <i>X</i><sub>1</sub>, <i>X</i><sub>2</sub>, <i>X</i><sub>3</sub>, <i>X</i><sub>6</sub></div>`;
+        h += `<div><i>D</i>(<i>t</i>) = ${eqDriver([4, 5], 0.9)}&#8195;— для <i>X</i><sub>4</sub>, <i>X</i><sub>5</sub>, <i>X</i><sub>7</sub>, <i>X</i><sub>8</sub></div>`;
+        h += '</div>';
+
+        // ---------------- ДИФФЕРЕНЦИАЛЬНЫЕ УРАВНЕНИЯ ----------------
+        h += '<div class="eq-h">Дифференциальные уравнения</div><div class="eq-eqs">';
+        vars.forEach((v, i) => {
+            const d = DYN[i];
+            const k = eqNum(d.k, 2), L = eqNum(d.lo, 2), H = eqNum(d.hi, 2), span = eqNum(d.hi - d.lo, 2);
+            const amp = eqNum(d.amp * d.w, 2), w = eqNum(d.w, 1), ph = eqNum(Math.abs(d.ph), 2);
+            let trend;
+            if (d.grow) {
+                trend = `${L} + ${span}·(${subst ? eqDriver([1, 2, 3], 0.6) : 'S(t)'})`;
+            } else {
+                trend = `${H} − ${span}·(${subst ? eqDriver([4, 5], 0.9) : 'D(t)'})`;
+            }
+            const lhs = `d<i>X</i><sub>${i + 1}</sub>(<i>t</i>)/d<i>t</i> = <i>F</i><sub>${i + 1}</sub>(<i>X</i><sub>1</sub>(<i>t</i>), …, <i>X</i><sub>8</sub>(<i>t</i>), <i>ζ</i><sub>1</sub>(<i>t</i>), …, <i>ζ</i><sub>5</sub>(<i>t</i>), <i>θ</i><sub>${i + 1}</sub>)`;
+            h += `<div class="eq-eq">${lhs}<br>&#8195;&#8195;= ${k}·(${trend} − <i>X</i><sub>${i + 1}</sub>) + ${amp}·cos(${w}·<i>t</i>${Number(d.ph) < 0 ? ' − ' : ' + '}${ph})</div>`;
+        });
+        h += '</div>';
+        h += '<div class="eq-note">0 ≤ <i>X</i><sub>i</sub>(<i>t</i>) ≤ 1 (значения характеристик <i>v</i><sub>i</sub>(<i>t</i>) = <i>X</i><sub>i</sub>(<i>t</i>)); драйверы <i>S</i>(<i>t</i>), <i>D</i>(<i>t</i>) ограничены отрезком [0; 1]. Численное решение — метод Рунге–Кутты 4-го порядка, шаг Δ<i>t</i> = 0,01, <i>t</i> ∈ [0; 1].</div>';
+
+        box.innerHTML = h;
+    }
+
+    // ---------------------------------------------------------------------
+    //  Прямые подписи кривых: подпись серии выводится справа от конца линии
+    //  цветом этой линии; подписи разводятся по вертикали
+    // ---------------------------------------------------------------------
+    const curveLabelsPlugin = {
+        id: 'curveLabels',
+        afterDatasetsDraw(chart) {
+            if (chart.config.type !== 'line') return;
+            const ctx = chart.ctx;
+            const area = chart.chartArea;
+            if (!area) return;
+            const items = [];
+            chart.data.datasets.forEach((ds, i) => {
+                if (!chart.isDatasetVisible(i)) return;
+                const meta = chart.getDatasetMeta(i);
+                if (!meta || !meta.data || !meta.data.length) return;
+                let pt = null;
+                for (let k = meta.data.length - 1; k >= 0; k--) {
+                    const p = meta.data[k];
+                    if (p && p.x <= area.right + 0.5 && p.y >= area.top - 0.5 && p.y <= area.bottom + 0.5) { pt = p; break; }
+                }
+                if (!pt) return;
+                items.push({ y: pt.y, text: ds.shortLabel || ds.label, color: ds.borderColor });
+            });
+            if (!items.length) return;
+
+            const minGap = 15;
+            items.sort((a, b) => a.y - b.y);
+            for (let i = 1; i < items.length; i++) {
+                if (items[i].y - items[i - 1].y < minGap) items[i].y = items[i - 1].y + minGap;
+            }
+            const overflowBottom = items[items.length - 1].y - (area.bottom - 4);
+            if (overflowBottom > 0) items.forEach(it => { it.y -= overflowBottom; });
+            const overflowTop = (area.top + 4) - items[0].y;
+            if (overflowTop > 0) items.forEach(it => { it.y += overflowTop; });
+
+            ctx.save();
+            ctx.font = '600 12px Inter, -apple-system, "Segoe UI", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = 3;
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+            const x = area.right + 8;
+            items.forEach(it => {
+                ctx.strokeText(it.text, x, it.y);
+                ctx.fillStyle = it.color || '#1f2937';
+                ctx.fillText(it.text, x, it.y);
+            });
+            ctx.restore();
+        }
+    };
+    Chart.register(curveLabelsPlugin);
+
+    // ---------------------------------------------------------------------
+    //  Курсор: вертикальная линия на выбранном t
+    // ---------------------------------------------------------------------
+    const crosshairPlugin = {
+        id: 'crosshair',
+        afterDatasetsDraw(chart) {
+            if (chart.config.type !== 'line') return;
+            const idx = chart.$hoverIndex;
+            if (idx === null || idx === undefined) return;
+            const meta = chart.getDatasetMeta(0);
+            if (!meta || !meta.data || !meta.data[idx]) return;
+            const x = meta.data[idx].x;
+            const area = chart.chartArea;
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x, area.top);
+            ctx.lineTo(x, area.bottom);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(120, 130, 150, 0.7)';
+            ctx.stroke();
+            ctx.restore();
+        }
+    };
+    Chart.register(crosshairPlugin);
+
+    // ---------------------------------------------------------------------
+    //  Строка значений под графиком (как на референсе):
+    //  t = 0,45 · v₁: 0,7385 · v₂: 0,7114 · …
+    // ---------------------------------------------------------------------
+    const DYN_STYLE = [
+        { color: '#5b52e0', dash: [] },
+        { color: '#0d8f86', dash: [7, 4] },
+        { color: '#b8451a', dash: [] },
+        { color: '#2f62c8', dash: [] },
+        { color: '#c22a8e', dash: [] },
+        { color: '#8a8a0f', dash: [2, 3] },
+        { color: '#8c1d2b', dash: [] },
+        { color: '#0f8f9c', dash: [9, 3, 2, 3] }
+    ];
+    const FAK_STYLE = [
+        { color: '#5b52e0', dash: [] },
+        { color: '#0d8f86', dash: [7, 4] },
+        { color: '#b8451a', dash: [] },
+        { color: '#8a8a0f', dash: [2, 3] },
+        { color: '#c22a8e', dash: [] }
+    ];
+
+    function readoutElFor(chart) {
+        const cid = chart.canvas && chart.canvas.id;
+        return document.getElementById(cid === 'fakChart' ? 'fakReadout' : 'dynamicsReadout');
+    }
+
+    function fmtDec(x, digits) {
+        return Number(x).toFixed(digits).replace('.', ',');
+    }
+
+    function updateReadout(chart) {
+        const el = readoutElFor(chart);
+        if (!el) return;
+        const dsets = chart.data.datasets;
+        if (!dsets.length || !dsets[0].data.length) { el.innerHTML = ''; return; }
+        let idx = chart.$hoverIndex;
+        if (idx === null || idx === undefined || idx > dsets[0].data.length - 1) idx = dsets[0].data.length - 1;
+        const t = dsets[0].data[idx].x;
+        const parts = [];
+        dsets.forEach((ds, i) => {
+            if (!chart.isDatasetVisible(i)) return;
+            const p = ds.data[idx];
+            if (!p) return;
+            parts.push(`${ds.readLabel || ds.label}: ${fmtDec(p.y, 4)}`);
+        });
+        el.innerHTML = `<span class="rt">t = ${fmtDec(t, 2)}</span> &nbsp;·&nbsp; ` + parts.join(' &nbsp;·&nbsp; ');
+    }
+
+    function setHoverIndex(chart, idx) {
+        if (chart.$hoverIndex === idx) return;
+        chart.$hoverIndex = idx;
+        updateReadout(chart);
+        chart.draw();
+    }
+
+    // ---------------------------------------------------------------------
+    //  Лепестковые диаграммы: оформление по референсу
+    // ---------------------------------------------------------------------
+    const RADAR_SLICES = [
+        'Моделирование надежности: t = 0.00 • Начало',
+        'Моделирование надежности: t = 0.25 • 1-я четверть',
+        'Моделирование надежности: t = 0.50 • Середина',
+        'Моделирование надежности: t = 0.75 • 3-я четверть',
+        'Моделирование надежности: t = 1.00 • Финал'
+    ];
+
+    function buildRadarBlocks() {
+        const host = document.getElementById('radarCards');
+        if (!host) return;
+        host.innerHTML = RADAR_SLICES.map((ttl, i) => `
+            <div class="radar-block">
+                <div class="radar-block-title">${ttl}</div>
+                <div class="radar-status" id="radarStatus${i}"></div>
+                <div class="radar-body">
+                    <div class="radar-left">
+                        <div class="radar-top-legend">
+                            <span class="lg"><span class="lg-line"></span>Текущее значение</span>
+                            <span class="lg"><span class="lg-line red"></span>Предел v<sub>lim</sub></span>
+                        </div>
+                        <div class="radar-container"><canvas id="radar${i}"></canvas></div>
+                    </div>
+                    <div class="radar-table" id="radarTable${i}"></div>
+                </div>
+            </div>`).join('');
+    }
+
+    function updateRadarTable(index, vals) {
+        const host = document.getElementById(`radarTable${index}`);
+        const st = document.getElementById(`radarStatus${index}`);
+        if (!host) return;
+        const below = [];
+        const rows = vars.map((v, i) => {
+            const val = vals[i];
+            const isBelow = val < v.limit - 1e-9;
+            if (isBelow) below.push(v.id);
+            return `<tr>
+                <td><span class="rid">${v.id}</span><span class="rname">${v.name}</span></td>
+                <td class="${isBelow ? 'over' : ''}">${val.toFixed(4).replace('.', ',')}${isBelow ? ' ↓' : ''}</td>
+                <td>${v.limit.toFixed(2).replace('.', ',')}</td>
+            </tr>`;
+        }).join('');
+        host.innerHTML = `<table>
+            <thead><tr><th>Показатель</th><th>Значение</th><th>Предел v<sub>lim</sub></th></tr></thead>
+            <tbody>${rows}</tbody>
+        </table>`;
+        if (st) {
+            if (below.length) { st.className = 'radar-status'; st.textContent = `Ниже предела — ${below.join(', ')}`; }
+            else { st.className = 'radar-status ok'; st.textContent = 'Все показатели в пределах норматива'; }
+        }
+    }
+
+    function wrapRadarLabel(ctx, text, maxWidth) {
+        const words = String(text).split(' ');
+        const lines = [];
+        let cur = '';
+        words.forEach(w => {
+            const t = cur ? cur + ' ' + w : w;
+            if (cur && ctx.measureText(t).width > maxWidth) { lines.push(cur); cur = w; }
+            else cur = t;
+        });
+        if (cur) lines.push(cur);
+        return lines;
+    }
+
+    const radarCalloutPlugin = {
+        id: 'radarCallouts',
+        afterDraw(chart) {
+            const opt = chart.options.plugins && chart.options.plugins.radarCallouts;
+            if (!opt || !opt.enabled) return;
+            const r = chart.scales.r;
+            if (!r) return;
+            const labels = chart.data.labels || [];
+            const n = labels.length;
+            if (!n) return;
+            const ctx = chart.ctx;
+            const cx = r.xCenter, cy = r.yCenter, R = r.drawingArea;
+            ctx.save();
+            ctx.font = '500 12px Inter, -apple-system, "Segoe UI", Roboto, sans-serif';
+            ctx.textBaseline = 'middle';
+            ctx.strokeStyle = '#dbe2ee';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < n; i++) {
+                const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+                const ca = Math.cos(a), sa = Math.sin(a);
+                const x0 = cx + ca * R, y0 = cy + sa * R;
+                const x1 = cx + ca * (R + 14), y1 = cy + sa * (R + 14);
+                const right = ca > 0.2, left = ca < -0.2;
+                const x2 = x1 + (right ? 16 : (left ? -16 : 0));
+                ctx.beginPath();
+                ctx.moveTo(x0, y0);
+                ctx.lineTo(x1, y1);
+                if (x2 !== x1) ctx.lineTo(x2, y1);
+                ctx.stroke();
+                const lines = wrapRadarLabel(ctx, labels[i], 120);
+                const lh = 15;
+                const blockH = lines.length * lh;
+                ctx.fillStyle = '#5d6675';
+                let tx, ty;
+                if (right || left) {
+                    ctx.textAlign = right ? 'left' : 'right';
+                    tx = x2 + (right ? 7 : -7);
+                    ty = y1 - blockH / 2 + lh / 2;
+                } else {
+                    ctx.textAlign = 'center';
+                    tx = x1;
+                    ty = sa < 0 ? (y1 - 8 - blockH + lh / 2) : (y1 + 8 + lh / 2);
+                }
+                lines.forEach((ln, k) => ctx.fillText(ln, tx, ty + k * lh));
+            }
+            ctx.restore();
+        }
+    };
+
     function initCharts() {
         Chart.defaults.font.family = "'Inter', sans-serif";
         Chart.defaults.color = '#6b7280';
 
-        // Настройка осей: X - от 0 до 1 с шагом 0.1, Y - от 0 с шагом 0.1
+        // Оси: X и Y — от 0 до 1, деления 0,2; дробные подписи с запятой
         const commonScales = {
-            x: { 
+            x: {
                 type: 'linear',
-                title: { display: true, text: 'Время t' }, 
-                grid: { color: '#f3f4f6' },
                 min: 0,
                 max: 1.0,
-                ticks: { stepSize: 0.1 }
+                grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                border: { color: '#cbd2df' },
+                ticks: { stepSize: 0.2, color: '#7b8496', font: { size: 12 }, padding: 6, callback: (v) => (Math.round(v * 1000) / 1000).toString().replace('.', ',') },
+                title: { display: true, text: 'Время t', align: 'end', color: '#7b8496', font: { size: 12, weight: 'normal' }, padding: { top: 8 } }
             },
-            y: { 
-                title: { display: true, text: 'Значение' }, 
-                grid: { color: '#f3f4f6' },
+            y: {
                 min: 0,
-                ticks: { stepSize: 0.1 }
+                grid: { color: 'rgba(148, 163, 184, 0.16)' },
+                border: { color: '#cbd2df' },
+                ticks: { stepSize: 0.2, color: '#7b8496', font: { size: 12 }, padding: 8, callback: (v) => (Math.round(v * 1000) / 1000).toString().replace('.', ',') },
+                title: { display: true, text: 'Уровень возмущения F(t)', color: '#7b8496', font: { size: 12, weight: 'normal' } }
             }
         };
 
@@ -430,8 +800,19 @@
             data: { datasets: [] },
             options: {
                 responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { position: 'top' } },
-                scales: commonScales
+                interaction: { mode: 'index', intersect: false },
+                hover: { mode: 'index', intersect: false },
+                layout: { padding: { right: 56, top: 6 } },
+                onHover: (event, elements) => setHoverIndex(charts.fak, elements && elements.length ? elements[0].index : null),
+                onLeave: () => setHoverIndex(charts.fak, null),
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false }
+                },
+                scales: {
+                    x: commonScales.x,
+                    y: Object.assign({}, commonScales.y, { max: 1 })
+                }
             }
         });
 
@@ -441,70 +822,83 @@
             options: {
                 responsive: true, maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
-                plugins: { legend: { display: false } },
-                scales: commonScales
+                hover: { mode: 'index', intersect: false },
+                layout: { padding: { right: 44, top: 6 } },
+                onHover: (event, elements) => setHoverIndex(charts.dynamics, elements && elements.length ? elements[0].index : null),
+                onLeave: () => setHoverIndex(charts.dynamics, null),
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false }
+                },
+                scales: {
+                    x: commonScales.x,
+                    y: Object.assign({}, commonScales.y, { max: 1, title: { display: true, text: 'Значение характеристики v(t)', color: '#7b8496', font: { size: 12, weight: 'normal' } } })
+                }
             }
         });
 
-        const radarLabels = vars.map(v => v.id);
-        
-        for(let i=0; i<5; i++) {
-            let mainColor = i === 4 ? '#dc2626' : (i === 3 ? '#d97706' : (i === 2 ? '#059669' : '#1d4ed8'));
-            let bgColor = i === 4 ? 'rgba(220, 38, 38, 0.2)' : (i === 3 ? 'rgba(217, 119, 6, 0.2)' : (i === 2 ? 'rgba(5, 150, 105, 0.2)' : 'rgba(29, 78, 216, 0.2)'));
+        const radarLabels = vars.map(v => `${v.id} · ${v.name}`);
 
+        for(let i=0; i<5; i++) {
             charts[`radar${i}`] = new Chart(document.getElementById(`radar${i}`), {
                 type: 'radar',
                 data: {
                     labels: radarLabels,
                     datasets: [
                         {
-                            label: 'Фактическое значение (Расчет)',
-                            data: Array(8).fill(0),
-                            backgroundColor: bgColor,
-                            borderColor: mainColor,
-                            pointBackgroundColor: mainColor,
+                            label: 'Текущее значение',
+                            data: Array(vars.length).fill(0),
+                            backgroundColor: 'rgba(47, 91, 211, 0.10)',
+                            borderColor: '#2f5bd3',
+                            pointBackgroundColor: '#2f5bd3',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 1.5,
                             pointRadius: 4,
-                            borderWidth: 2,
+                            pointHoverRadius: 5,
+                            borderWidth: 2.2,
                             fill: true
                         },
                         {
-                            label: 'Предел (Норматив)',
+                            label: 'Предел (v_lim)',
                             data: vars.map(v => v.limit),
                             backgroundColor: 'transparent',
-                            borderColor: '#ef4444',
-                            borderDash: [5, 5],
-                            borderWidth: 2,
-                            pointRadius: 3,
-                            pointBackgroundColor: '#ef4444',
+                            borderColor: '#d64545',
+                            pointBackgroundColor: '#d64545',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 1.5,
+                            pointRadius: 3.5,
+                            borderWidth: 2.2,
                             fill: false
                         }
                     ]
                 },
                 options: {
                     responsive: true, maintainAspectRatio: false,
-                    plugins: { 
+                    layout: { padding: { left: 156, right: 156, top: 14, bottom: 14 } },
+                    plugins: {
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
+                                title: (items) => items.length ? items[0].label : '',
                                 label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    let val = context.raw.toFixed(3);
-                                    return `${label}: ${val}`;
+                                    return `${context.dataset.label}: ${context.raw.toFixed(4).replace('.', ',')}`;
                                 }
                             }
-                        }
+                        },
+                        radarCallouts: { enabled: true }
                     },
                     scales: {
                         r: {
-                            min: 0, 
-                            max: 1.1, // Для лепестковых графиков оставляем 1.1, чтобы влезли нормы
-                            ticks: { stepSize: 0.1, backdropColor: 'transparent', font: {size: 9} },
-                            pointLabels: { font: {size: 11, weight: 'bold'}, color: '#374151' },
-                            grid: { color: '#e5e7eb', circular: true },
-                            angleLines: { color: '#e5e7eb' }
+                            min: 0,
+                            max: 1,
+                            ticks: { stepSize: 0.2, backdropColor: 'transparent', color: '#8b93a7', font: {size: 11}, showLabelBackdrop: false },
+                            pointLabels: { display: false, callback: () => '' },
+                            grid: { color: '#e6eaf2', circular: true },
+                            angleLines: { color: '#e6eaf2' }
                         }
                     }
-                }
+                },
+                plugins: [radarCalloutPlugin]
             });
         }
     }
@@ -512,9 +906,9 @@
     function runSimulation() {
         let initialState = vars.map((v, i) => parseFloat(document.getElementById(`init_${i}`).value) || 0.5);
         simulationData = runRK4(0, 1.0, 0.01, initialState);
+        renderEquations();
         updateCharts();
         updateSummaryTable();
-        updateReliabilityMetrics();
     }
 
     function updateCharts() {
@@ -525,39 +919,62 @@
             for(let i=1; i<=5; i++) fakData[i-1].push(getFak(t, i));
         });
         
-        const fakColors = ['#1d4ed8', '#059669', '#d97706', '#7e22ce', '#dc2626'];
         const subscripts = ['₁', '₂', '₃', '₄', '₅'];
-        
-        // Передача данных как {x, y} для линейной шкалы X
-        charts.fak.data.datasets = fakData.map((data, i) => ({
-            label: `F${subscripts[i]}(t)`, 
-            data: data.map((y, j) => ({ x: simulationData.t[j], y: y })), 
-            borderColor: fakColors[i], 
-            borderWidth: 2, 
-            pointRadius: 0, 
-            tension: 0.1
-        }));
-        charts.fak.update();
 
-        charts.dynamics.data.datasets = vars.map((v, i) => ({
-            label: `${v.id} (${v.name})`,
-            data: simulationData.states[i].map((y, j) => ({ x: simulationData.t[j], y: y })),
-            borderColor: fakColors[i % fakColors.length],
-            borderWidth: 2,
-            pointRadius: 0,
-            tension: 0.1,
-            hidden: !activeDatasets[i]
-        }));
+        // Передача данных как {x, y} для линейной шкалы X
+        charts.fak.$hoverIndex = null;
+        charts.fak.data.datasets = fakData.map((data, i) => {
+            const st = FAK_STYLE[i % FAK_STYLE.length];
+            return {
+                label: `F${subscripts[i]}(t)`,
+                readLabel: `F<sub>${i + 1}</sub>(t)`,
+                data: data.map((y, j) => ({ x: simulationData.t[j], y: y })),
+                borderColor: st.color,
+                backgroundColor: st.color,
+                borderWidth: 2.5,
+                borderDash: st.dash,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointHoverBorderColor: '#ffffff',
+                pointHoverBorderWidth: 1.5,
+                tension: 0.2
+            };
+        });
+        charts.fak.update();
+        updateReadout(charts.fak);
+
+        charts.dynamics.$hoverIndex = null;
+        charts.dynamics.data.datasets = vars.map((v, i) => {
+            const st = DYN_STYLE[i % DYN_STYLE.length];
+            return {
+                label: `${v.id} (${v.name})`,
+                shortLabel: v.id,
+                readLabel: v.htmlId,
+                data: simulationData.states[i].map((y, j) => ({ x: simulationData.t[j], y: y })),
+                borderColor: st.color,
+                backgroundColor: st.color,
+                borderWidth: 2.5,
+                borderDash: st.dash,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointHoverBorderColor: '#ffffff',
+                pointHoverBorderWidth: 1.5,
+                tension: 0.2,
+                hidden: !activeDatasets[i]
+            };
+        });
         charts.dynamics.update();
+        updateReadout(charts.dynamics);
 
         const timeStamps = [0, 0.25, 0.50, 0.75, 1.00];
         timeStamps.forEach((tVal, index) => {
             const idx = simulationData.t.findIndex(t => t >= tVal);
             if (idx !== -1) {
-                // Для лепестковых графиков обрезаем значения до 1.1, чтобы не вылезали за шкалу
-                const stateSlice = simulationData.states.map(arr => Math.max(0, Math.min(arr[idx], 1.1)));
+                // Значения в пределах [0; 1] — результаты не выходят за пределы оси
+                const stateSlice = simulationData.states.map(arr => Math.max(0, Math.min(arr[idx], 1)));
                 charts[`radar${index}`].data.datasets[0].data = stateSlice;
                 charts[`radar${index}`].update();
+                updateRadarTable(index, stateSlice);
             }
         });
     }
@@ -590,57 +1007,6 @@
         });
     }
 
-    function updateReliabilityMetrics() {
-        if (!simulationData.t || !simulationData.states) return;
-
-        const finalIdx = simulationData.t.length - 1;
-        const finalStates = simulationData.states.map(arr => arr[finalIdx]);
-
-        const compCount = vars.filter((v, i) => finalStates[i] >= v.limit).length;
-        const Kc = compCount / vars.length;
-        document.getElementById('metric-compliance').textContent = (Kc * 100).toFixed(1) + '%';
-        document.getElementById('metric-compliance-sub').textContent = `${compCount} из ${vars.length} показателей в норме`;
-
-        let P = 1;
-        vars.forEach((v, i) => {
-            const r = Math.min(finalStates[i] / v.limit, 1);
-            P *= Math.max(r, 0);
-        });
-        document.getElementById('metric-prob').textContent = P.toFixed(4);
-
-        let tFail = null;
-        for (let k = 0; k < simulationData.t.length; k++) {
-            let allOk = true;
-            for (let i = 0; i < vars.length; i++) {
-                if (simulationData.states[i][k] < vars[i].limit) { allOk = false; break; }
-            }
-            if (!allOk) { tFail = simulationData.t[k]; break; }
-        }
-        document.getElementById('metric-tfail').textContent = tFail !== null ? tFail.toFixed(2) : '—';
-
-        let sumReserve = 0, cntReserve = 0;
-        vars.forEach((v, i) => {
-            const delta = finalStates[i] - v.limit;
-            if (delta >= 0) { sumReserve += delta; cntReserve++; }
-        });
-        const avgReserve = cntReserve > 0 ? sumReserve / cntReserve : 0;
-        document.getElementById('metric-reserve').textContent = (avgReserve >= 0 ? '+' : '') + avgReserve.toFixed(3);
-
-        let integralR = 0;
-        simulationData.t.forEach((t, k) => {
-            let s = 0;
-            vars.forEach((v, i) => {
-                s += Math.min(simulationData.states[i][k] / v.limit, 1);
-            });
-            integralR += s / vars.length;
-        });
-        integralR /= simulationData.t.length;
-        document.getElementById('metric-integral').textContent = (integralR * 100).toFixed(1) + '%';
-
-        const el = document.getElementById('metric-compliance');
-        el.style.color = Kc >= 0.8 ? 'var(--accent-success)' : (Kc >= 0.5 ? '#d97706' : 'var(--accent-danger)');
-    }
-
     function switchTab(index) {
         document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
         document.querySelectorAll('.tab-content').forEach((content, i) => content.classList.toggle('active', i === index));
@@ -651,6 +1017,8 @@
         activeDatasets[index] = isChecked;
         charts.dynamics.setDatasetVisibility(index, isChecked);
         charts.dynamics.update();
+        updateToggleAllButton();
+        updateReadout(charts.dynamics);
     }
 
     function toggleAll(isChecked) {
@@ -660,6 +1028,18 @@
             charts.dynamics.setDatasetVisibility(i, isChecked);
         });
         charts.dynamics.update();
+        updateToggleAllButton();
+        updateReadout(charts.dynamics);
+    }
+
+    function toggleAllButton() {
+        toggleAll(!activeDatasets.some(Boolean));
+    }
+
+    function updateToggleAllButton() {
+        const btn = document.getElementById('toggleAllBtn');
+        if (!btn) return;
+        btn.textContent = activeDatasets.some(Boolean) ? 'Снять выбор' : 'Выбрать все';
     }
 
     function updateInitValue(index, val) {
@@ -685,14 +1065,19 @@
 
     function randomizeFak() {
         for(let i=1; i<=5; i++) {
-            document.getElementById(`fak${i}_amp`).value = (Math.random() * 0.3 + 0.1).toFixed(2);
-            document.getElementById(`fak${i}_freq`).value = (Math.random() * 4 + 1).toFixed(2);
+            const A = Math.random() * 0.22 + 0.18;                       // амплитуда 0.18…0.40
+            const cLo = A + 0.02, cHi = 0.98 - A;                        // C, чтобы C ± A ⊂ (0; 1)
+            const C = cLo + Math.random() * (cHi - cLo);
+            document.getElementById(`fak${i}_c`).value = C.toFixed(2);
+            document.getElementById(`fak${i}_amp`).value = A.toFixed(2);
+            document.getElementById(`fak${i}_w`).value = (Math.random() * 12 + 5).toFixed(1);
         }
         runSimulation();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
         initUI();
+        buildRadarBlocks();
         initCharts();
         runSimulation();
     });
