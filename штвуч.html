@@ -14,9 +14,9 @@
             --border: #d1d5db;
             --text-main: #1f2937;
             --text-muted: #4b5563;
-            --accent-primary: #1d4ed8; /* Синий */
-            --accent-danger: #dc2626; /* Красный */
-            --accent-success: #059669; /* Зеленый */
+            --accent-primary: #1d4ed8;
+            --accent-danger: #dc2626;
+            --accent-success: #059669;
         }
         
         * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -52,7 +52,7 @@
         tr:hover { background: #f9fafb; }
         
         /* Inputs & Buttons */
-        input[type="number"] { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }
+        input[type="number"] { padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; text-align: center; }
         input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.1); }
         
         .btn { padding: 6px 12px; border-radius: 4px; border: 1px solid var(--border); background: #fff; color: var(--text-main); cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
@@ -72,8 +72,10 @@
         .checkbox-item span { flex: 1; }
         
         /* Formula blocks */
-        .formula-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 4px; padding: 10px; margin-bottom: 10px; font-family: monospace; font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
-        .formula-box span { color: var(--accent-primary); font-weight: 600; }
+        .formula-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 4px; padding: 10px; margin-bottom: 10px; font-family: monospace; font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
+        .formula-row { display: flex; align-items: center; gap: 6px; }
+        .formula-label { color: var(--accent-primary); font-weight: 600; }
+        .formula-title { color: var(--text-muted); font-size: 12px; font-weight: 600; }
 
         /* Radars Grid */
         .radar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -114,10 +116,10 @@
         <div class="grid-2">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title">Начальные условия u(0) и пределы допуска u_lim</h2>
+                    <h2 class="card-title">Начальные условия v(0) и пределы допуска v_lim</h2>
                     <div>
-                        <button class="btn" onclick="randomizeU()">Случайные u(0)</button>
-                        <button class="btn" onclick="resetU()">Сброс u(0)</button>
+                        <button class="btn" onclick="randomizeU()">Случайные v(0)</button>
+                        <button class="btn" onclick="resetU()">Сброс v(0)</button>
                     </div>
                 </div>
                 <div style="max-height: 500px; overflow-y: auto;">
@@ -126,8 +128,8 @@
                             <tr>
                                 <th>Индекс</th>
                                 <th>Характеристика качества</th>
-                                <th>Требование (норма u_lim)</th>
-                                <th>Нач. значение u(0)</th>
+                                <th>Требование (норма v_lim)</th>
+                                <th>Нач. значение v(0)</th>
                             </tr>
                         </thead>
                         <tbody id="uTableBody"></tbody>
@@ -137,10 +139,10 @@
             
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title">Функции внешних возмущений F₁(t)...F₅(t)</h2>
+                    <h2 class="card-title">Гармонические возмущения F₁(t)...F₅(t)</h2>
                     <button class="btn" onclick="randomizeFak()">Случайные коэф.</button>
                 </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">Настройте амплитуду и частоту гармонических колебаний. Это влияет на изгиб графиков.</p>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">Функции внешних возмущений задаются как гармонические колебания вокруг среднего уровня 0.5.</p>
                 <div id="fakList"></div>
             </div>
         </div>
@@ -150,7 +152,7 @@
     <div class="tab-content" id="tab-1">
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title">График изменения функций внешних возмущений</h2>
+                <h2 class="card-title">График изменения функций внешних возмущений F(t)</h2>
             </div>
             <div class="chart-container">
                 <canvas id="fakChart"></canvas>
@@ -190,15 +192,14 @@
                 <h2 class="card-title">Лепестковые диаграммы: Срезы во времени</h2>
             </div>
             
-            <!-- Легенда к графикам -->
             <div class="radar-legend">
                 <div class="legend-item">
                     <span class="legend-color-box" style="background: rgba(29, 78, 216, 0.2); border: 2px solid #1d4ed8;"></span>
-                    Результат расчета (фактическое u)
+                    Результат расчета (фактическое v)
                 </div>
                 <div class="legend-item">
                     <span class="legend-dashed-box"></span>
-                    Предел (Нормативный допуск u_lim)
+                    Предел (Нормативный допуск v_lim)
                 </div>
                 <div style="color: #6b7280; font-style: italic; margin-left: auto;">
                     * Если сплошная линия снаружи пунктирной — норма соблюдена.
@@ -207,23 +208,23 @@
 
             <div class="radar-grid">
                 <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.00 • Начало</div>
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.00 • Начало</div>
                     <div class="radar-container"><canvas id="radar0"></canvas></div>
                 </div>
                 <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.25 • 1-я четверть</div>
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.25 • 1-я четверть</div>
                     <div class="radar-container"><canvas id="radar1"></canvas></div>
                 </div>
                 <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.50 • Середина</div>
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.50 • Середина</div>
                     <div class="radar-container"><canvas id="radar2"></canvas></div>
                 </div>
                 <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">t = 0.75 • 3-я четверть</div>
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Моделирование надежности: t = 0.75 • 3-я четверть</div>
                     <div class="radar-container"><canvas id="radar3"></canvas></div>
                 </div>
                 <div class="radar-card" style="border: 1px solid var(--border); border-radius: 6px; padding: 10px;">
-                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--accent-danger);">t = 1.00 • Финал</div>
+                    <div class="radar-title" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; color: var(--accent-danger);">Моделирование надежности: t = 1.00 • Финал</div>
                     <div class="radar-container"><canvas id="radar4"></canvas></div>
                 </div>
             </div>
@@ -242,7 +243,7 @@
                         <th>Индекс</th>
                         <th>Показатель</th>
                         <th>Фактическое значение</th>
-                        <th>Норматив (u_lim)</th>
+                        <th>Норматив (v_lim)</th>
                         <th>Статус</th>
                         <th>Отклонение</th>
                     </tr>
@@ -251,7 +252,6 @@
             </table>
         </div>
 
-        <!-- ДОБАВЛЕНО: Интегральная оценка надежности -->
         <div class="card" style="margin-top: 20px;">
             <div class="card-header">
                 <h2 class="card-title">Интегральная оценка надежности АС (t = 1.0)</h2>
@@ -265,7 +265,7 @@
                 <div class="metric-card">
                     <div class="metric-label">Вероятность безотказной работы P(1)</div>
                     <div class="metric-value" id="metric-prob">—</div>
-                    <div class="metric-sub">П ∏ min(u<sub>i</sub>/u_lim<sub>i</sub>, 1)</div>
+                    <div class="metric-sub">П ∏ min(v<sub>i</sub>/v_lim<sub>i</sub>, 1)</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-label">Время до первого отказа t*</div>
@@ -280,7 +280,7 @@
                 <div class="metric-card">
                     <div class="metric-label">Интегральная надежность R̄</div>
                     <div class="metric-value" id="metric-integral">—</div>
-                    <div class="metric-sub">Среднее по t от min(u/u_lim, 1)</div>
+                    <div class="metric-sub">Среднее по t от min(v/v_lim, 1)</div>
                 </div>
             </div>
         </div>
@@ -288,33 +288,31 @@
 </div>
 
 <script>
-    // Данные (индексы u1..u8 вместо исходных v-номеров ISO)
     const vars = [
-        { id: 'u1', name: 'Сопровождаемость', val: 0.65, limit: 0.75 },
-        { id: 'u2', name: 'Анализируемость', val: 0.70, limit: 0.70 },
-        { id: 'u3', name: 'Изменяемость', val: 0.60, limit: 0.65 },
-        { id: 'u4', name: 'Стабильность', val: 0.55, limit: 0.80 },
-        { id: 'u5', name: 'Тестируемость', val: 0.50, limit: 0.70 },
-        { id: 'u6', name: 'Соотв. документации', val: 0.45, limit: 0.75 },
-        { id: 'u7', name: 'Читабельность кода', val: 0.75, limit: 0.80 },
-        { id: 'u8', name: 'Соотв. исходным текстам', val: 0.80, limit: 0.85 }
+        { id: 'v₁', htmlId: 'v<sub>1</sub>', name: 'Сопровождаемость', val: 0.65, limit: 0.75 },
+        { id: 'v₂', htmlId: 'v<sub>2</sub>', name: 'Анализируемость', val: 0.70, limit: 0.70 },
+        { id: 'v₃', htmlId: 'v<sub>3</sub>', name: 'Изменяемость', val: 0.60, limit: 0.65 },
+        { id: 'v₄', htmlId: 'v<sub>4</sub>', name: 'Стабильность', val: 0.55, limit: 0.80 },
+        { id: 'v₅', htmlId: 'v<sub>5</sub>', name: 'Тестируемость', val: 0.50, limit: 0.70 },
+        { id: 'v₆', htmlId: 'v<sub>6</sub>', name: 'Соотв. документации', val: 0.45, limit: 0.75 },
+        { id: 'v₇', htmlId: 'v<sub>7</sub>', name: 'Читабельность кода', val: 0.75, limit: 0.80 },
+        { id: 'v₈', htmlId: 'v<sub>8</sub>', name: 'Соотв. исходным текстам', val: 0.80, limit: 0.85 }
     ];
 
     let charts = {};
     let simulationData = {};
     let activeDatasets = new Array(vars.length).fill(true);
 
-    // Инициализация интерфейса
     function initUI() {
         const tbody = document.getElementById('uTableBody');
         tbody.innerHTML = '';
         vars.forEach((v, i) => {
             tbody.innerHTML += `
                 <tr>
-                    <td><b>${v.id}</b></td>
+                    <td><b>${v.htmlId}</b></td>
                     <td>${v.name}</td>
                     <td><span style="color:var(--accent-primary); font-weight: 600;">≥ ${v.limit.toFixed(2)}</span></td>
-                    <td><input type="number" id="init_${v.id}" value="${v.val.toFixed(2)}" step="0.01" min="0" max="1" onchange="updateInitValue(${i}, this.value)"></td>
+                    <td><input type="number" id="init_${i}" value="${v.val.toFixed(2)}" step="0.01" min="0" max="2" onchange="updateInitValue(${i}, this.value)" style="width: 100%;"></td>
                 </tr>
             `;
         });
@@ -322,11 +320,16 @@
         const fakContainer = document.getElementById('fakList');
         fakContainer.innerHTML = '';
         const fakNames = ['Опыт разработчиков', 'Опыт персонала', 'Трудоемкость', 'Курс валют', 'Репутация'];
+        
         for(let i=1; i<=5; i++) {
             fakContainer.innerHTML += `
                 <div class="formula-box">
-                    <div>F<sub>${i}</sub>(t) = 0.5 + <input type="number" id="fak${i}_amp" value="${0.1*i}" step="0.05" style="width:60px; display:inline-block;"> &middot; sin(<input type="number" id="fak${i}_freq" value="${1.5*i}" step="0.1" style="width:50px; display:inline-block;">t)</div>
-                    <span>${fakNames[i-1]}</span>
+                    <div class="formula-title">${fakNames[i-1]}</div>
+                    <div class="formula-row">
+                        <span class="formula-label">F<sub>${i}</sub>(t) = 0.5 + </span>
+                        <input type="number" id="fak${i}_amp" value="${(0.1 * i).toFixed(2)}" step="0.05" style="width:60px;" title="Амплитуда"> &middot; sin(
+                        <input type="number" id="fak${i}_freq" value="${(1.5 * i).toFixed(2)}" step="0.1" style="width:50px;" title="Частота"> t)
+                    </div>
                 </div>
             `;
         }
@@ -337,17 +340,18 @@
             cbContainer.innerHTML += `
                 <label class="checkbox-item">
                     <input type="checkbox" id="cb_${i}" checked onchange="toggleDataset(${i}, this.checked)">
-                    <span>${v.id} (${v.name})</span>
+                    <span>${v.htmlId} (${v.name})</span>
                 </label>
             `;
         });
     }
 
-    // Математическая модель
+    // Внутренние связи (полиномы 3-й степени)
     function f(x, a, b, c, d) {
         return a * Math.pow(x, 3) + b * Math.pow(x, 2) + c * x + d;
     }
 
+    // Внешние гармонические возмущения
     function getFak(t, id) {
         const amp = parseFloat(document.getElementById(`fak${id}_amp`).value) || 0;
         const freq = parseFloat(document.getElementById(`fak${id}_freq`).value) || 0;
@@ -355,22 +359,21 @@
     }
 
     function getDerivatives(t, u) {
-        // Перенумерованные переменные u1..u8 (соответствуют индексам в vars)
-        const u1 = u[0], u2 = u[1], u3 = u[2], u4 = u[3];
-        const u5 = u[4], u6 = u[5], u7 = u[6], u8 = u[7];
+        const v1 = u[0], v2 = u[1], v3 = u[2], v4 = u[3];
+        const v5 = u[4], v6 = u[5], v7 = u[6], v8 = u[7];
 
         const Fak1 = getFak(t, 1), Fak2 = getFak(t, 2), Fak3 = getFak(t, 3), Fak5 = getFak(t, 5);
 
-        let d_u1 = ( f(u4, 0.1, 0.2, 0.5, 0.1)*(Fak1+Fak2) - f(u6, 0.05, 0.1, 0.2, 0.1)*f(u7, 0.1, 0.1, 0.1, 0.1)*f(u8, 0.1, 0.1, 0.1, 0.1) );
-        let d_u2 = ( (Fak1+Fak5) - f(u6, 0.2, 0.1, 0.1, 0)*f(u7, 0.1, 0.1, 0.1, 0.1)*f(u8, 0.1, 0.1, 0.1, 0.1) );
-        let d_u3 = ( f(u1, 0.1, 0.1, 0.1, 0.1)*f(u5, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak5) - f(u4, 0.2, 0.2, 0.2, 0.1)*f(u6, 0.1, 0.1, 0.1, 0.1) );
-        let d_u4 = ( f(u5, 0.1, 0.1, 0.1, 0.1)*f(u3, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2+Fak5) - f(u8, 0.1, 0.1, 0.1, 0.1) );
-        let d_u5 = ( (Fak1+Fak5) - f(u6, 0.1, 0.1, 0.1, 0.1)*f(u7, 0.1, 0.1, 0.1, 0.1)*Fak3 );
-        let d_u6 = ( f(u3, 0.1, 0.1, 0.1, 0.1)*f(u8, 0.1, 0.1, 0.1, 0.1) - f(u1, 0.1, 0.1, 0.1, 0.1)*f(u2, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2) );
-        let d_u7 = ( f(u2, 0.1, 0.1, 0.1, 0.1)*f(u6, 0.1, 0.1, 0.1, 0.1)*Fak3 - f(u1, 0.1, 0.1, 0.1, 0.1)*Fak1 );
-        let d_u8 = ( f(u1, 0.1, 0.1, 0.1, 0.1)*f(u7, 0.1, 0.1, 0.1, 0.1)*Fak2 - f(u2, 0.1, 0.1, 0.1, 0.1)*Fak3 );
+        let d_v1 = ( f(v4, 0.1, 0.2, 0.5, 0.1)*(Fak1+Fak2) - f(v6, 0.05, 0.1, 0.2, 0.1)*f(v7, 0.1, 0.1, 0.1, 0.1)*f(v8, 0.1, 0.1, 0.1, 0.1) );
+        let d_v2 = ( (Fak1+Fak5) - f(v6, 0.2, 0.1, 0.1, 0)*f(v7, 0.1, 0.1, 0.1, 0.1)*f(v8, 0.1, 0.1, 0.1, 0.1) );
+        let d_v3 = ( f(v1, 0.1, 0.1, 0.1, 0.1)*f(v5, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak5) - f(v4, 0.2, 0.2, 0.2, 0.1)*f(v6, 0.1, 0.1, 0.1, 0.1) );
+        let d_v4 = ( f(v5, 0.1, 0.1, 0.1, 0.1)*f(v3, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2+Fak5) - f(v8, 0.1, 0.1, 0.1, 0.1) );
+        let d_v5 = ( (Fak1+Fak5) - f(v6, 0.1, 0.1, 0.1, 0.1)*f(v7, 0.1, 0.1, 0.1, 0.1)*Fak3 );
+        let d_v6 = ( f(v3, 0.1, 0.1, 0.1, 0.1)*f(v8, 0.1, 0.1, 0.1, 0.1) - f(v1, 0.1, 0.1, 0.1, 0.1)*f(v2, 0.1, 0.1, 0.1, 0.1)*(Fak1+Fak2) );
+        let d_v7 = ( f(v2, 0.1, 0.1, 0.1, 0.1)*f(v6, 0.1, 0.1, 0.1, 0.1)*Fak3 - f(v1, 0.1, 0.1, 0.1, 0.1)*Fak1 );
+        let d_v8 = ( f(v1, 0.1, 0.1, 0.1, 0.1)*f(v7, 0.1, 0.1, 0.1, 0.1)*Fak2 - f(v2, 0.1, 0.1, 0.1, 0.1)*Fak3 );
 
-        return [d_u1, d_u2, d_u3, d_u4, d_u5, d_u6, d_u7, d_u8];
+        return [d_v1, d_v2, d_v3, d_v4, d_v5, d_v6, d_v7, d_v8];
     }
 
     function runRK4(t0, tEnd, dt, initialState) {
@@ -390,42 +393,56 @@
 
             u = u.map((val, i) => val + (dt / 6) * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]));
             t += dt;
+            
+            // Ограничение только снизу (чтобы не уходило в минус), сверху даем свободу (до 2.0)
             u = u.map(val => Math.max(0, Math.min(val, 2.0)));
+            
             history.t.push(t);
             for(let i=0; i<u.length; i++) history.states[i].push(u[i]);
         }
         return history;
     }
 
-    // Инициализация графиков
     function initCharts() {
         Chart.defaults.font.family = "'Inter', sans-serif";
         Chart.defaults.color = '#6b7280';
 
+        // Настройка осей: X - от 0 до 1 с шагом 0.1, Y - от 0 с шагом 0.1
+        const commonScales = {
+            x: { 
+                type: 'linear',
+                title: { display: true, text: 'Время t' }, 
+                grid: { color: '#f3f4f6' },
+                min: 0,
+                max: 1.0,
+                ticks: { stepSize: 0.1 }
+            },
+            y: { 
+                title: { display: true, text: 'Значение' }, 
+                grid: { color: '#f3f4f6' },
+                min: 0,
+                ticks: { stepSize: 0.1 }
+            }
+        };
+
         charts.fak = new Chart(document.getElementById('fakChart'), {
             type: 'line',
-            data: { labels: [], datasets: [] },
+            data: { datasets: [] },
             options: {
                 responsive: true, maintainAspectRatio: false,
                 plugins: { legend: { position: 'top' } },
-                scales: {
-                    x: { title: { display: true, text: 'Время t' }, grid: { color: '#f3f4f6' } },
-                    y: { title: { display: true, text: 'Уровень возмущения' }, grid: { color: '#f3f4f6' } }
-                }
+                scales: commonScales
             }
         });
 
         charts.dynamics = new Chart(document.getElementById('dynamicsChart'), {
             type: 'line',
-            data: { labels: [], datasets: [] },
+            data: { datasets: [] },
             options: {
                 responsive: true, maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
                 plugins: { legend: { display: false } },
-                scales: {
-                    x: { title: { display: true, text: 'Время t' }, grid: { color: '#f3f4f6' } },
-                    y: { title: { display: true, text: 'Значение характеристики u(t)' }, grid: { color: '#f3f4f6' }, min: 0 }
-                }
+                scales: commonScales
             }
         });
 
@@ -480,9 +497,9 @@
                     scales: {
                         r: {
                             min: 0, 
-                            max: 1.1,
-                            ticks: { stepSize: 0.25, backdropColor: 'transparent', font: {size: 9} },
-                            pointLabels: { font: {size: 10, weight: 'bold'}, color: '#374151' },
+                            max: 1.1, // Для лепестковых графиков оставляем 1.1, чтобы влезли нормы
+                            ticks: { stepSize: 0.1, backdropColor: 'transparent', font: {size: 9} },
+                            pointLabels: { font: {size: 11, weight: 'bold'}, color: '#374151' },
                             grid: { color: '#e5e7eb', circular: true },
                             angleLines: { color: '#e5e7eb' }
                         }
@@ -493,7 +510,7 @@
     }
 
     function runSimulation() {
-        let initialState = vars.map(v => parseFloat(document.getElementById(`init_${v.id}`).value) || 0.5);
+        let initialState = vars.map((v, i) => parseFloat(document.getElementById(`init_${i}`).value) || 0.5);
         simulationData = runRK4(0, 1.0, 0.01, initialState);
         updateCharts();
         updateSummaryTable();
@@ -503,24 +520,28 @@
     function updateCharts() {
         if(!simulationData.t) return;
 
-        const labels = simulationData.t.map(t => t.toFixed(2));
-        
         let fakData = [[], [], [], [], []];
         simulationData.t.forEach(t => {
             for(let i=1; i<=5; i++) fakData[i-1].push(getFak(t, i));
         });
         
         const fakColors = ['#1d4ed8', '#059669', '#d97706', '#7e22ce', '#dc2626'];
-        charts.fak.data.labels = labels;
+        const subscripts = ['₁', '₂', '₃', '₄', '₅'];
+        
+        // Передача данных как {x, y} для линейной шкалы X
         charts.fak.data.datasets = fakData.map((data, i) => ({
-            label: `F${i+1}(t)`, data: data, borderColor: fakColors[i], borderWidth: 2, pointRadius: 0, tension: 0.1
+            label: `F${subscripts[i]}(t)`, 
+            data: data.map((y, j) => ({ x: simulationData.t[j], y: y })), 
+            borderColor: fakColors[i], 
+            borderWidth: 2, 
+            pointRadius: 0, 
+            tension: 0.1
         }));
         charts.fak.update();
 
-        charts.dynamics.data.labels = labels;
         charts.dynamics.data.datasets = vars.map((v, i) => ({
             label: `${v.id} (${v.name})`,
-            data: simulationData.states[i],
+            data: simulationData.states[i].map((y, j) => ({ x: simulationData.t[j], y: y })),
             borderColor: fakColors[i % fakColors.length],
             borderWidth: 2,
             pointRadius: 0,
@@ -533,7 +554,8 @@
         timeStamps.forEach((tVal, index) => {
             const idx = simulationData.t.findIndex(t => t >= tVal);
             if (idx !== -1) {
-                const stateSlice = simulationData.states.map(arr => Math.max(0, Math.min(arr[idx], 1.5)));
+                // Для лепестковых графиков обрезаем значения до 1.1, чтобы не вылезали за шкалу
+                const stateSlice = simulationData.states.map(arr => Math.max(0, Math.min(arr[idx], 1.1)));
                 charts[`radar${index}`].data.datasets[0].data = stateSlice;
                 charts[`radar${index}`].update();
             }
@@ -553,7 +575,7 @@
             
             tbody.innerHTML += `
                 <tr>
-                    <td><b>${v.id}</b></td>
+                    <td><b>${v.htmlId}</b></td>
                     <td>${v.name}</td>
                     <td style="font-family: monospace; font-weight: bold;">${finalVal.toFixed(3)}</td>
                     <td style="color: var(--accent-primary); font-weight: 600;">≥ ${v.limit.toFixed(2)}</td>
@@ -568,20 +590,17 @@
         });
     }
 
-    // ДОБАВЛЕНО: расчет интегральных показателей надежности
     function updateReliabilityMetrics() {
         if (!simulationData.t || !simulationData.states) return;
 
         const finalIdx = simulationData.t.length - 1;
         const finalStates = simulationData.states.map(arr => arr[finalIdx]);
 
-        // 1. Коэффициент соответствия
         const compCount = vars.filter((v, i) => finalStates[i] >= v.limit).length;
         const Kc = compCount / vars.length;
         document.getElementById('metric-compliance').textContent = (Kc * 100).toFixed(1) + '%';
         document.getElementById('metric-compliance-sub').textContent = `${compCount} из ${vars.length} показателей в норме`;
 
-        // 2. Вероятность безотказной работы
         let P = 1;
         vars.forEach((v, i) => {
             const r = Math.min(finalStates[i] / v.limit, 1);
@@ -589,7 +608,6 @@
         });
         document.getElementById('metric-prob').textContent = P.toFixed(4);
 
-        // 3. Время до первого отказа
         let tFail = null;
         for (let k = 0; k < simulationData.t.length; k++) {
             let allOk = true;
@@ -600,7 +618,6 @@
         }
         document.getElementById('metric-tfail').textContent = tFail !== null ? tFail.toFixed(2) : '—';
 
-        // 4. Средний запас надежности
         let sumReserve = 0, cntReserve = 0;
         vars.forEach((v, i) => {
             const delta = finalStates[i] - v.limit;
@@ -609,7 +626,6 @@
         const avgReserve = cntReserve > 0 ? sumReserve / cntReserve : 0;
         document.getElementById('metric-reserve').textContent = (avgReserve >= 0 ? '+' : '') + avgReserve.toFixed(3);
 
-        // 5. Интегральная надежность
         let integralR = 0;
         simulationData.t.forEach((t, k) => {
             let s = 0;
@@ -621,7 +637,6 @@
         integralR /= simulationData.t.length;
         document.getElementById('metric-integral').textContent = (integralR * 100).toFixed(1) + '%';
 
-        // Цветовая индикация коэффициента соответствия
         const el = document.getElementById('metric-compliance');
         el.style.color = Kc >= 0.8 ? 'var(--accent-success)' : (Kc >= 0.5 ? '#d97706' : 'var(--accent-danger)');
     }
@@ -652,9 +667,9 @@
     }
 
     function randomizeU() {
-        vars.forEach(v => {
+        vars.forEach((v, i) => {
             v.val = Math.random() * 0.5 + 0.3;
-            document.getElementById(`init_${v.id}`).value = v.val.toFixed(2);
+            document.getElementById(`init_${i}`).value = v.val.toFixed(2);
         });
         runSimulation();
     }
@@ -663,7 +678,7 @@
         const defaults = [0.65, 0.70, 0.60, 0.55, 0.50, 0.45, 0.75, 0.80];
         vars.forEach((v, i) => {
             v.val = defaults[i];
-            document.getElementById(`init_${v.id}`).value = v.val.toFixed(2);
+            document.getElementById(`init_${i}`).value = v.val.toFixed(2);
         });
         runSimulation();
     }
